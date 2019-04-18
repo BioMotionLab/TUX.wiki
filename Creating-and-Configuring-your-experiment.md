@@ -72,6 +72,7 @@ This will loop through the values such that there is an equal number of trials w
 Eample1: For a variable with 2 values, and another variable with 4 values, the following table will be created. In this case the lowest common multiple is 4 trials.
 
 |Trial Number|LoopedVariable1|LoopedVariable2|
+|---|---|---|
 |1|1|1|
 |2|2|2|
 |3|1|3|
@@ -80,6 +81,7 @@ Eample1: For a variable with 2 values, and another variable with 4 values, the f
 Example2: For a variable with 2 values, and another variable with 3 values the following table. In this case the lowest common multiple is 6 trials.
 
 |Trial Number|LoopedVariable1|LoopedVariable2|
+|---|---|---|
 |1|1|1|
 |2|2|2|
 |3|1|3|
@@ -93,6 +95,7 @@ Each trial will have a randomly selected value for this variable, with the same 
 Example, A balanced variable with 6 levels, and an even probability variable with 10 values (numbers 1-10).
 
 |Trial Number|BalancedVariable1|EvenProbabilityVariable1|
+|---|---|---|
 |1|1|4|
 |2|2|8|
 |3|3|9|
@@ -106,6 +109,7 @@ Each trial will have a randomly selected value for this variable, with a defined
 Example, A balanced variable with 6 levels, and a custom probability variable with 2 values with the first value having 0.2 probability, and the second value having 0.8 probability.
 
 |Trial Number|BalancedVariable1|CustomProbabilityVariable1|
+|---|---|---|
 |1|1|2|
 |2|2|2|
 |3|3|2|
