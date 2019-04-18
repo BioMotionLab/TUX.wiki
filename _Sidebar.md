@@ -17,3 +17,5 @@
 [Trial Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Trial-Class)
 
 [Block Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Block-Class)
+
+[Experiment Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Experiment-Class)
