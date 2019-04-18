@@ -52,6 +52,6 @@ Now you can modify things for each block based on the value. For example, you co
 Vector3 positionToMoveTo = new Vector3(blockVariable, 0, 0);  
 someGameObject.transform.localPosition = postionToMoveTo;  
 ```
-
 Now, each block will move `someGameObject` to the correct position for that trial.
+
 Note: See the section on Accessing Unity Components and MonoBehaviours from inside your custom experiment/block/trial scripts For more information on how to customize your Blocks.
