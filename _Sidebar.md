@@ -1,7 +1,7 @@
 # Overview
 
-[https://github.com/BioMotionLab/ExperimentalFramework/wiki/Home](Home)
+[Home](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Home)
 
 # Getting Started
 
-[https://github.com/BioMotionLab/ExperimentalFramework/wiki/Toolkit-Overview](Toolkit Overview)
+[Toolkit Overview](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Toolkit-Overview)
