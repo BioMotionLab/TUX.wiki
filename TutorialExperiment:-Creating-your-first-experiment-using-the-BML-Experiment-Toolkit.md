@@ -49,7 +49,11 @@ Set up a new experiment for the project:
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts; 
 ```
-    g. Your file should look like this:
+Your file should look like this:
+
+```csharp
+
+```
  
 
 3. Now we can drag this script onto our Experiment GameObject in the scene.
