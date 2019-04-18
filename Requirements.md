@@ -1,6 +1,6 @@
 Here is a list of requirements to run and successfully use the BML Toolkit.
 
-Basic coding experience with C# and Unity. At the bare minimum you should know about the following things
+Basic coding experience with C# and Unity. At the bare minimum you should know about the following things:
 
 ## C#
 * Basic Object-Oriented Programming Techniques.
