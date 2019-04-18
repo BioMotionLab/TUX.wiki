@@ -15,3 +15,5 @@
 [Setting up your Experiment's Behavior](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Setting-up-your-Experiment's-Behavior)
 
 [Trial Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Trial-Class)
+
+[Block Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Block-Class)
