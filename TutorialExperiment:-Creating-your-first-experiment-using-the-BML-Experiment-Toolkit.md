@@ -1,76 +1,83 @@
+![overview image](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image001.png)
 
-
-
-Overview
-This tutorial will guide you through the basic steps to make a simple experiment. For this tutorial our experiment will present the participant with a simple stimulus, and then have the participant match the size of another object to the stimulus. We will vary the stimulus’ size, and distance, and the color of the stimulus. We will also collect participant’s age and assign them an ID. We want to record how close the participant matched the size, and the time it took them.
+# Overview
+This tutorial will guide you through the basic steps to make a simple experiment. For this tutorial our experiment will present the participant with a simple stimulus, and then have the participant match the size of another object to the stimulus. We will vary the stimulus’ size, and distance, and the color of the stimulus. We will also collect participants' age and assign them an ID. We want to record how close the participant matched the size, and the time it took them.
 The finished project from this tutorial can be found in the documentation folder for reference.
 Note: This tutorial, for simplicity, does not teach best coding practices. It is designed to show the basic functionality of the experiment framework, and in some instances purposely uses poor practices to increase clarity.
 
 
-Requirements
-•	See Requirements section in main documentation for a more exhaustive list and tips on setting up unity.
-•	This tutorial was written for BML Experiment Toolkit version 0.6.0. Since it is still under heavy development some names/process may be different in newer versions.
-•	This is written for Visual Studio 2017, Unity 2019.1
-•	Have the Visual Studio Unity Tools extension installed.
-•	[Highly recommended] Using JetBrains Resharper Plugin for Visual Studio. Resharper also has its own Unity Extension for unity-specific help. It makes your coding life way easier and saves a ton of time. It keeps your code clean and suggests changes/problems that may come up.
-Set up a new experiment for the project
-1.	Create a new Unity Project
-2.	Go to Edit > Project Settings > Player:
-a.	Change the Api Compatibility Level to .Net 4.0
-b.	Change the Scripting Runtime Version to .Net 4.x Equivalent
-3.	Download the latest release of BML_ExperimentToolkit from NEED LINK
-4.	Import the .unitypackage in the downloaded folder:
-a.	In Unity, go to Assets > Import Package > Custom Package and browse to the .unitypackage.
-b.	Click Import all
+#Requirements
+* See Requirements section in main documentation for a more exhaustive list and tips on setting up unity.
+* This tutorial was written for BML Experiment Toolkit version 0.6.0. Since it is still under heavy development some names/process may be different in newer versions.
+* This is written for Visual Studio 2017, Unity 2019.1
+* Have the Visual Studio Unity Tools extension installed.
+* [Highly recommended] Using JetBrains Resharper Plugin for Visual Studio. Resharper also has its own Unity Extension for unity-specific help. It makes your coding life way easier and saves a ton of time. It keeps your code clean and suggests changes/problems that may come up.
 
-Set up the Unity Scene
-1.	Create a folder for your experiment files:
-a.	In the project navigator window, right click your assets folder, and select Create > Folder
-i.	Name it TutorialExperiment
-2.	Create a new Unity Scene inside the folder and name it TutorialExperiment
-3.	Create an Experiment GameObject
-a.	In the new scene, create an Empty GameObject, and name it Experiment.
-4.	This GameObject needs to have a custom ExperimentRunner Script attached to it. We will need to create this script, and then drag it onto our Experiment GameObject. This is the main window of communication between the toolkit and your unity scene.
-Create Custom ExperimentRunner for your experiment
-5.	Inside your TutorialExperiment Folder, right click and create a new C# script
-a.	Right click on Assets > TutorialExperiment Folder > Create > C# script
-b.	Name it TutorialExperimentRunner.
-c.	Double click on the created file
-6.	The file will load in VisualStudio and unity has already populated it with some code. 
-a.	Delete the Start and Update methods. 
-b.	The script automatically inherits from the MonoBehaviour class. However, we want it to inherit from ExperimentRunner.
-c.	Replace the word MonoBehaviour with ExperimentRunner.
-d.	This makes our script “an ExperimentRunner”, to which we can add custom functionality for our experiment’s needs.
-e.	Visual studio should automatically import the correct namespace 
-f.	If you don’t have VisualStudio set up properly, you may get an error or see ExperimentRunner underlined in red. To fix this we need to import the correct namespace by typing at the top of the file:
+# Create a new experiment
+Set up a new experiment for the project:
+1. Create a new Unity Project
+2. Go to Edit > Project Settings > Player:
+3. Change the Api Compatibility Level to .Net 4.0
+4. Change the Scripting Runtime Version to .Net 4.x Equivalent
+5. Download the latest release of BML_ExperimentToolkit from NEED LINK
+6. Import the .unitypackage in the downloaded folder
+7. In Unity, go to Assets > Import Package > Custom Package and browse to the .unitypackage
+8. Click Import all.
+
+# Set up the Unity Scene
+1. Create a folder for your experiment files:
+    a.	In the project navigator window, right click your assets folder, and select Create > Folder
+         i. Name it TutorialExperiment
+2. Create a new Unity Scene inside the folder and name it TutorialExperiment
+3. Create an Experiment GameObject
+    a. In the new scene, create an Empty GameObject, and name it Experiment.
+4. This GameObject needs to have a custom ExperimentRunner Script attached to it. We will need to create this script, and then drag it onto our Experiment GameObject. This is the main window of communication between the toolkit and your unity scene.
+
+# Create Custom ExperimentRunner for your experiment
+1. Inside your TutorialExperiment Folder, right click and create a new C# script
+    a. Right click on Assets > TutorialExperiment Folder > Create > C# script
+    b. Name it TutorialExperimentRunner.
+    c. Double click on the created file
+2. The file will load in VisualStudio and unity has already populated it with some code. 
+    a. Delete the Start and Update methods. 
+    b. The script automatically inherits from the MonoBehaviour class. However, we want it to inherit from ExperimentRunner.
+    c. Replace the word MonoBehaviour with ExperimentRunner.
+    d. This makes our script “an ExperimentRunner”, to which we can add custom functionality for our experiment’s needs.
+    e. Visual studio should automatically import the correct namespace 
+    f. If you don’t have VisualStudio set up properly, you may get an error or see ExperimentRunner underlined in red. To fix this we need to import the correct namespace by typing at the top of the file:
+
+```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts; 
-g.	Your file should look like this:
+```
+    g. Your file should look like this:
  
-7.	Now we can drag this script onto our Experiment GameObject in the scene.
-8.	Click on the Experiment GameObject. Notice how in the inspector, the script appears, and is automatically asking for a Config File. We need to configure our experimental design, and reference it here. 
-9.	Let’s create our config file
-Configuring the experimental design
+
+3. Now we can drag this script onto our Experiment GameObject in the scene.
+4. Click on the Experiment GameObject. Notice how in the inspector, the script appears, and is automatically asking for a Config File. We need to configure our experimental design, and reference it here. 
+5. Let’s create our config file
+
+# Configuring the experimental design
 The toolkit comes with a powerful system for setting up your experimental design. We need to define it using a config file. 
-1.	Create a new config file. The toolkit adds a custom menu to the asset creation context menu which allows you to create assets necessary to define the functionality and customization for your experiment.
-a.	Right click the TutorialExperiment Folder and choose
-i.	Create > BML Assets > Variable Configuration
-ii.	This creates a new asset. 
-iii.	Name it TutorialConfig.
-2.	Clicking on our config file reveals an inspector with several options. For more detail on what these settings do please see the main documentation. Notice how there are sections for different types of variables. Briefly:
-a.	Independent variables: any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
-b.	Dependent variables: outputs or measurements from your experiment (i.e. response time, selection etc.)
-c.	Participant variables: Collected at the start of the session from each participant (e.g. gender, ID, etc.)
-3.	Let’s set up our experiment’s variables.
-4.	We want to vary the color of the experiment in each trial. So let’s define it as an independent variable named Color.
-a.	In the config file’s inspector, in the Variable Creation section, under type to create, choose “String” to make a text-based data variable.
-b.	Select Independent.
-c.	Click Create Variable
-i.	You should see a new variable appear in the Independent Variables section.
-ii.	We want to vary color every trial, so keep Block unchecked.
-iii.	We want an the same number of trials of each color, so choose Balanced for the mixing type.
-d.	Define values for our variable. Click the plus button to add a values
-i.	Add values Red, Blue, Green.
-e.	You should see something like this:
+1. Create a new config file. The toolkit adds a custom menu to the asset creation context menu which allows you to create assets necessary to define the functionality and customization for your experiment.
+   a. Right click the TutorialExperiment Folder and choose
+        i. Create > BML Assets > Variable Configuration
+        ii. This creates a new asset. 
+        iii. Name it TutorialConfig.
+2. Clicking on our config file reveals an inspector with several options. For more detail on what these settings do please see the main documentation. Notice how there are sections for different types of variables. Briefly:
+    a. Independent variables: any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
+    b. Dependent variables: outputs or measurements from your experiment (i.e. response time, selection etc.)
+    c. Participant variables: Collected at the start of the session from each participant (e.g. gender, ID, etc.)
+3. Let’s set up our experiment’s variables.
+4. We want to vary the color of the experiment in each trial. So let’s define it as an independent variable named Color.
+    a. In the config file’s inspector, in the Variable Creation section, under type to create, choose “String” to make a text-based data variable.
+    b. Select Independent.
+    c. Click Create Variable
+        i. You should see a new variable appear in the Independent Variables section.
+        ii. We want to vary color every trial, so keep Block unchecked.
+        iii. We want an the same number of trials of each color, so choose Balanced for the mixing type.
+    d. Define values for our variable. Click the plus button to add a values
+    i. Add values Red, Blue, Green.
+    e. You should see something like this:
  
 f.	Let’s create our Distance variable. In this case we want to do all the trials at one distance, and then do all the trials at another distance. So in this case we want to distance to be a blocked variable.
 i.	Create a float independent variable.
