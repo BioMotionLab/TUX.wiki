@@ -1,5 +1,4 @@
-# Documentation for the BioMotion Lab (BML) Experiment Toolkit
-##### Author: Adam Bebko
+#### Author: Adam Bebko
 ##### Documentation updated for alpha version 0.7.0
 
 The BML Experiment Toolkit helps you design and run experiments in Unity quickly and iteratively without fussing over coding details. You define your variables and experiment structure, and the toolkit will automatically create a table of trials to run. You can customize what happens before, during, and after a trial, block of trials, or the experiment itself, while not having to worry about the details of setting up and running your experiment. 
