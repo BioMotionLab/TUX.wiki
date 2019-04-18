@@ -26,6 +26,8 @@
 
 [Output](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Output)
 
+[Troubleshooting](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Troubleshooting)
+
 # Advanced
 
 [Logging](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Logging)
