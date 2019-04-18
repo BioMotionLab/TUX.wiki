@@ -14,12 +14,18 @@ To set up your experimental design you need to define your variables. Create a n
 
 Figure 2: A screenshot of the variable creation inspector.
 
-To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
+To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
 To delete a variable from the list click the Delete Variable button
 Your changes will be saved automatically.
 
-When complete, drag your config file into your Custom Experiment GameObject Prefab, and it will run.
-The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
+## Independent Variables
+Variables whose values change over the course of the experiment. Normal independent variables' values vary each trial, whereas blocked independent variables vary only over blocks of trials (several trials in a row have the same value). (e.g. which stimulus, color of stimulus, experimental conditions, etc.)
+
+## Dependent Variables
+Variables whose values are calculated or measured during the experiment. (e.g. reaction time, selected value, etc.)
+
+## Participant Variables
+Variables whose values are measured once per participant (e.g. gender, age, etc.)
 
 ## Variable options
 
@@ -126,3 +132,7 @@ These are the set of values that are allowed when Constrain Values is checked.
 ##
 Settings
 You can modify the default settings here (advanced users only). Copy the default settings, edit them, and drag the new settings object here.
+
+# Add Config file to Experiment Runner
+When complete, drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
+The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
