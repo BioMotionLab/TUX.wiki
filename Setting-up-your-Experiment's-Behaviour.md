@@ -9,7 +9,8 @@ Now, within this script you can declare public fields for any references to othe
 
 The `ExperimentRunner` also needs a reference to a variable configuration file (see above). Drag one into the appropriate field in the inspector.
 
-## Defining parts of your experiment (`Experiment`, `Block`, `Trials`)
+# Defining parts of your experiment (`Experiment`, `Block`, `Trials`)
+
 The experiment is separated into several parts that are nested together
 
 The `ExperimentPart` type has three subtypes:
@@ -48,12 +49,10 @@ In call order:
 To learn more about Coroutines, see the following page on Coroutines.
 
 For example:
-
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts
+using BML_ExperimentToolkit.Scripts.ExperimentParts;
 
 public class MyTrial : Trial {  
-
     protected override IEnumerator PreCoroutine() {  
         //Your code here that might last for more than one frame 
         yield return null;  
@@ -70,6 +69,17 @@ public class MyTrial : Trial {
     }  
 }  
 ```
-Accessing other GameObjects from within your experiment code
-To access other objects in your unity scene within your custom scripts, you must access the Runner object that is stored in every ExperimentPart. However, the stored Runner is a generic ExperimentRunner, not your custom type. Therefore you must cast it to your custom type to access any objects or variables stored within. Like so:
-	YourCustomRunnerType customRunnerType = (YourCustomRunnerType)Runner;
+
+
+# Accessing other `GameObjects` from within your experiment code
+
+To access other objects in your unity scene within your custom scripts, you must access the Runner object that is stored in every `ExperimentPart`. However, the stored Runner is a generic `ExperimentRunner`, not your custom type. Therefore you must cast it to your custom type to access any objects or variables stored within. Like so:
+
+```csharp
+
+YourCustomRunnerType customRunnerType;
+
+protected override PreMethod() {
+    customRunnerType = (YourCustomRunnerType)Runner;
+}
+```
