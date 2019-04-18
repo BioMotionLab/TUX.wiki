@@ -28,3 +28,4 @@
 
 # Advanced
 
+[Logging](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Logging)
