@@ -23,7 +23,7 @@ public class MyTrial : Trial {
 }
 ```
 
-You can also override the other ExperimentPart Methods for custom setup/cleanup etc.
+You can also override the other `ExperimentPart` methods for custom setup/cleanup etc.
 
 Remember, that the code defined in your custom `Trial` script is general for all `Trial`s, but the behavior changes based on the values of your variables. Therefore, you only need to code the behavior for all trials in one place and set up each one based on the values of your variables for that trial.
 
@@ -58,7 +58,7 @@ As a rule of thumb, it’s a good idea to follow the following structure:
 For `Trial`s, after `PostMethod()` completes, the trial automatically updates the output .csv file with its variables’ values.
 
 
-## Access variables within a Trial
+## Access variables within a `Trial`
 
 Accessing your variables within trials is easy. Their values are stored in a field of the `Trial` class called `Data`. This `Data` object will be updated and set to the correct values for each trial automatically by the toolkit.
 
@@ -75,12 +75,12 @@ For example, you could move an object based on its value:
 Vector3 positionToMoveTo = new Vector3(myFirstVariable, 0, 0);    
 someGameObject.transform.localPosition = postionToMoveTo;  
 ``` 
-Now, each trial will move someGameObject to the correct position for that trial.
+Now, each trial will move `someGameObject` to the correct position for that trial.
 
 _Note: See the section on Accessing Unity Components and `MonoBehaviour`s from inside your custom `Experiment`/`Block`/`Trial` scripts for more information about customizing your trials._
 
 
-## Writing output measurements to dependent variables in a Trial
+## Writing output measurements to dependent variables in a `Trial`
 
 To write responses or results to your dependent variables, write the following:
 ```csharp
