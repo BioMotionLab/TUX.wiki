@@ -70,13 +70,15 @@ This will create trials for every combination of values of each balanced variabl
 This will loop through the values such that there is an equal number of trials with each value. Lowest common multiple.
 
 Eample1: For a variable with 2 values, and another variable with 4 values, the following table will be created. In this case the lowest common multiple is 4 trials.
-|Trial Number|LoopedVariable1|LoopedVariable2
+
+|Trial Number|LoopedVariable1|LoopedVariable2|
 |1|1|1|
 |2|2|2|
 |3|1|3|
 |4|2|4|
 
 Example2: For a variable with 2 values, and another variable with 3 values the following table. In this case the lowest common multiple is 6 trials.
+
 |Trial Number|LoopedVariable1|LoopedVariable2|
 |1|1|1|
 |2|2|2|
@@ -88,7 +90,8 @@ Example2: For a variable with 2 values, and another variable with 3 values the f
 #### Even Probability:
 Each trial will have a randomly selected value for this variable, with the same probability for each value.
 
-Example, A balanced variable with 6 levels, and an even probability variable with 10 values (numbers 1-10)
+Example, A balanced variable with 6 levels, and an even probability variable with 10 values (numbers 1-10).
+
 |Trial Number|BalancedVariable1|EvenProbabilityVariable1|
 |1|1|4|
 |2|2|8|
@@ -100,7 +103,8 @@ Example, A balanced variable with 6 levels, and an even probability variable wit
 #### Custom Probability:
 Each trial will have a randomly selected value for this variable, with a defined probability of being selected. You define the probability to the right of each value (as a decimal). The final probability is automatically calculated to ensure they add up to 1.
 
-Example, A balanced variable with 6 levels, and a custom probability variable with 2 values with the first value having 0.2 probability, and the second value having 0.8 probability 
+Example, A balanced variable with 6 levels, and a custom probability variable with 2 values with the first value having 0.2 probability, and the second value having 0.8 probability.
+
 |Trial Number|BalancedVariable1|CustomProbabilityVariable1|
 |1|1|2|
 |2|2|2|
@@ -128,11 +132,11 @@ When checked forces values to be among a specified set of values.
 ### Values
 These are the set of values that are allowed when Constrain Values is checked.
 
-
-##
-Settings
+## Settings
 You can modify the default settings here (advanced users only). Copy the default settings, edit them, and drag the new settings object here.
 
-# Add Config file to Experiment Runner
+## Add Config file to Experiment Runner
+
 When complete, drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
+
 The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
