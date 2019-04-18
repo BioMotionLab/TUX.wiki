@@ -81,5 +81,8 @@ YourCustomRunnerType customRunnerType;
 
 protected override PreMethod() {
     customRunnerType = (YourCustomRunnerType)Runner;
+
+    // Now Access something referenced in your ExperimentRunner script using
+    GameObject referencedObject = customRunnerType.someGameObjectStoredThere;
 }
 ```
