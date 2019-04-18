@@ -13,3 +13,5 @@
 [Creating and Configuring an Experiment](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Creating-and-Configuring-your-experiment)
 
 [Setting up your Experiment's Behavior](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Setting-up-your-Experiment's-Behavior)
+
+[Trial Class](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Trial-Class)
