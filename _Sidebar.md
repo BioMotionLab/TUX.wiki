@@ -9,3 +9,5 @@
 # Using the Framework
 
 [Getting Started](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Getting-Started)
+
+[Creating and Configuring an Experiment](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Creating-and-Configuring-your-experiment)
