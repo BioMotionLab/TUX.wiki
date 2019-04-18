@@ -4,10 +4,14 @@ This is the main display and control for the toolkit. Once play mode is started,
 
 Press play in the unity editor. The unity scene will begin, but the experiment will not yet run. It will prompt you for relevant settings, including picking which block order to use. 
 
+![Runner Window](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/runnerwindow.PNG)
+
 When all required settings have been selected, the Experiment controls will be displayed, allowing you to begin the experiment. The experiment will show the trial structure of your experiment and track your progress through the experiment. 
 
 # In-Trial Experimenter Controls
 During the experiment you can jump between trials by pressing the “go” button next to the trial in the Experiment Runner Window. Any incomplete trials will be revisited at the end of the block. It is not currently possible to jump between blocks. This might be useful if your participant says they made an error. Additional attempts on a trial will be recorded in the output in the “Attempts” column.
+
+![runner](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/runnercontrols.PNG)
 
 The experimenter can also skip between trials using the keyboard using the following default controls:
 * Navigate between trials (back, next, etc.) using the WASD keys.
