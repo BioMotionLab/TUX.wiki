@@ -6,4 +6,6 @@
 
 [Toolkit Overview](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Toolkit-Overview)
 
-# Getting Started
+# Using the Framework
+
+[Getting Started](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Getting-Started)
