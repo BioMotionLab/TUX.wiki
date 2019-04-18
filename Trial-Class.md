@@ -8,9 +8,22 @@ public class MyTrial : Trial {
 }  
 ```
 
-However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method). The added constructor forwards its job up to the main `Trial` class (`base`), so you don’t have to worry about it. 
+However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method and an overriden MainCoroutine method). The added constructor forwards its job up to the main `Trial` class (`base`), so you don’t have to worry about it. The MainCoroutine() area is where you define your custom code to run during a trial. 
 
-Now you can override the `ExperimentPart` methods described above to implement custom behavior.
+```csharp
+using BML_ExperimentToolkit.Scripts.ExperimentParts;
+
+public class MyTrial : Trial {
+    public MyTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {}
+
+    protected override IEnumerator MainCoroutine() {
+        throw new System.NotImplementedException();
+        //delete above and replace with own functionality
+    }
+}
+```
+
+You can also override the other ExperimentPart Methods for custom setup/cleanup etc.
 
 Remember, that the code defined in your custom `Trial` script is general for all `Trial`s, but the behavior changes based on the values of your variables. Therefore, you only need to code the behavior for all trials in one place and set up each one based on the values of your variables for that trial.
 
