@@ -27,25 +27,25 @@ Set up a new experiment for the project:
 
 # Set up the Unity Scene
 1. Create a folder for your experiment files:
-    a.	In the project navigator window, right click your assets folder, and select Create > Folder
-         i. Name it TutorialExperiment
+    1.	In the project navigator window, right click your assets folder, and select Create > Folder
+         1. Name it TutorialExperiment
 2. Create a new Unity Scene inside the folder and name it TutorialExperiment
 3. Create an Experiment `GameObject`:
-    a. In the new scene, create an empty `GameObject`, and name it `Experiment`.
+    1. In the new scene, create an empty `GameObject`, and name it `Experiment`.
 4. This GameObject needs to have a custom `ExperimentRunner` Script attached to it. We will need to create this script, and then drag it onto our Experiment `GameObject`. This is the main window of communication between the toolkit and your unity scene.
 
 # Create Custom `ExperimentRunner` for your experiment
 1. Inside your TutorialExperiment folder, right click and create a new C# script
-    a. Right click on Assets > TutorialExperiment Folder > Create > C# script
-    b. Name it `TutorialExperimentRunner`.
-    c. Double click on the created file
+    1. Right click on Assets > TutorialExperiment Folder > Create > C# script
+    2. Name it `TutorialExperimentRunner`.
+    3. Double click on the created file
 2. The file will load in Visual Studio and unity has already populated it with some code. 
-    a. Delete the Start and Update methods. 
-    b. The script automatically inherits from the `MonoBehaviour` class. However, we want it to inherit from `ExperimentRunner`.
-    c. Replace the word `MonoBehaviour` with `ExperimentRunner`.
-    d. This makes our script “an `ExperimentRunner`”, to which we can add custom functionality for our experiment’s needs.
-    e. Visual studio should automatically import the correct namespace 
-    f. If you don’t have Visual Studio set up properly, you may get an error or see `ExperimentRunner` underlined in red. To fix this we need to import the correct namespace by typing at the top of the file:
+    1. Delete the Start and Update methods. 
+    2. The script automatically inherits from the `MonoBehaviour` class. However, we want it to inherit from `ExperimentRunner`.
+    3. Replace the word `MonoBehaviour` with `ExperimentRunner`.
+    4. This makes our script “an `ExperimentRunner`”, to which we can add custom functionality for our experiment’s needs.
+    5. Visual studio should automatically import the correct namespace 
+    6. If you don’t have Visual Studio set up properly, you may get an error or see `ExperimentRunner` underlined in red. To fix this we need to import the correct namespace by typing at the top of the file:
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts; 
@@ -70,54 +70,54 @@ public class TutorialExperimentRunner : ExperimentRunner
 The toolkit comes with a powerful system for setting up your experimental design. We need to define it using a config file. 
 
 1. Create a new config file. The toolkit adds a custom menu to the asset creation context menu which allows you to create assets necessary to define the functionality and customization for your experiment.
-   a. Right click the TutorialExperiment Folder and choose
-        i. Create > BML Assets > Variable Configuration
-        ii. This creates a new asset. 
-        iii. Name it TutorialConfig.
+   1. Right click the TutorialExperiment Folder and choose
+        1. Create > BML Assets > Variable Configuration
+        2. This creates a new asset. 
+        3. Name it TutorialConfig.
 2. Clicking on our config file reveals an inspector with several options. For more detail on what these settings do please see the main documentation. Notice how there are sections for different types of variables. Briefly:
-    a. Independent variables: any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
-    b. Dependent variables: outputs or measurements from your experiment (i.e. response time, selection etc.)
-    c. Participant variables: Collected at the start of the session from each participant (e.g. gender, ID, etc.)
+    1. Independent variables: any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
+    2. Dependent variables: outputs or measurements from your experiment (i.e. response time, selection etc.)
+    3. Participant variables: Collected at the start of the session from each participant (e.g. gender, ID, etc.)
 3. Let’s set up our experiment’s variables.
 4. We want to vary the color of the experiment in each trial. So let’s define it as an independent variable named Color.
-    a. In the config file’s inspector, in the Variable Creation section, under type to create, choose “String” to make a text-based data variable.
-    b. Select Independent.
-    c. Click Create Variable
-        i. You should see a new variable appear in the Independent Variables section.
-        ii. We want to vary color every trial, so keep Block unchecked.
-        iii. We want an the same number of trials of each color, so choose Balanced for the mixing type.
-    d. Define values for our variable. Click the plus button to add a values
-    i. Add values Red, Blue, Green.
-    e. You should see something like this:
+    1. In the config file’s inspector, in the Variable Creation section, under type to create, choose “String” to make a text-based data variable.
+    2. Select Independent.
+    3. Click Create Variable
+        1. You should see a new variable appear in the Independent Variables section.
+        2. We want to vary color every trial, so keep Block unchecked.
+        3. We want an the same number of trials of each color, so choose Balanced for the mixing type.
+    4. Define values for our variable. Click the plus button to add a values
+        1. Add values Red, Blue, Green.
+    5. You should see something like this:
  
 ![Image of color variable](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image005.png)
 
-    f. Let’s create our Distance variable. In this case we want to do all the trials at one distance, and then do all the trials at another distance. So in this case we want to distance to be a blocked variable.
-        i. Create a float independent variable.
-        ii. Name it Distance
-        iii. Check block
-        iv. Choose balanced
-        v. Add values 1,2,3
-    g. Let’s create our size variable. 
-        i. Create a float independent variable
-        ii. Name it Size
-        iii. Uncheck Block
-        iv. Choose balanced
-        v. Add values 1, 1.5, 2.
-    h. We want to record the participants gender and age. 
-    i. Create a String Participant variable named Gender
-        i. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
-        ii. Type in Male, Female, Other
-    j. Create an int Participant variable named Age.
-        i. Keep Constrain values unchecked so we can type in their age.
-    k. We want to record how closely the participants match the size of the stimulus. We’ll record that in a float dependent variable called SelectedSize. The default value will be assigned to any missing values in case of problems or stopping the experiment early.
+    6. Let’s create our Distance variable. In this case we want to do all the trials at one distance, and then do all the trials at another distance. So in this case we want to distance to be a blocked variable.
+        1. Create a float independent variable.
+        2. Name it Distance
+        3. Check block
+        4. Choose balanced
+        5. Add values 1,2,3
+    7. Let’s create our size variable. 
+        1. Create a float independent variable
+        2. Name it Size
+        3. Uncheck Block
+        4. Choose balanced
+        5. Add values 1, 1.5, 2.
+    8. We want to record the participants gender and age. 
+    9. Create a String Participant variable named Gender
+        1. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
+        2. Type in Male, Female, Other
+    10. Create an int Participant variable named Age.
+        1. Keep Constrain values unchecked so we can type in their age.
+    11. We want to record how closely the participants match the size of the stimulus. We’ll record that in a float dependent variable called SelectedSize. The default value will be assigned to any missing values in case of problems or stopping the experiment early.
 5. Finally, we want to randomize the trial order completely.
-    a. In the top of the config file
-        i. Check Shuffle Trial Order
-        ii.Check Shuffle Differently For Each Block
-        iii. We don’t want to repeat anything so leave Repeat empty.
+    1. In the top of the config file
+        1. Check Shuffle Trial Order
+        2.Check Shuffle Differently For Each Block
+        3. We don’t want to repeat anything so leave Repeat empty.
 6. We have to tell our ExperimentRunner GameObject where to find the config file. 
-    a. Click on the GameObject, and then drag the config file into the appropriate field in the inspector.
+    1. Click on the GameObject, and then drag the config file into the appropriate field in the inspector.
  
 # Test out our experiment design using basic components
 
@@ -141,30 +141,32 @@ Now that we have configured the design of our experiment and set up our experime
 1. Create a new C# script in the `TutorialExperiment` folder and name it `TutorialTrial`.
 2. Open the script in Visual Studio and delete the Update and Start methods.
 3. Like before, we don’t want our script to be a basic `MonoBehaviour`.
-    a. We want our `TutorialTrial` class to inherit from `Trial`.
-    b. Delete `MonoBehaviour`, replacing it with `Trial`. 
-    c. You may need to import the proper namespace again.
-        i. Using BML_ExperimentToolkit.Scripts.ExperimentParts;
+    1. We want our `TutorialTrial` class to inherit from `Trial`.
+    2. Delete `MonoBehaviour`, replacing it with `Trial`. 
+    3. You may need to import the proper namespace again.
+        1. Using BML_ExperimentToolkit.Scripts.ExperimentParts;
  
 1. Notice how Visual Studio is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors (including Visual Studio) can solve this easily.
-    a. Click on the word `TutorialTrial`. Visual studio will show a little red lightbulb icon to the left in the margin. Click on the lightbulb and there should be an option similar to “Implement Missing Members”. Select it and some code should appear.
-    b. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
-    c. The second part is the important part. This is the main method of our trial in which we define the majority of code that occurs in the trial.
-        i. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
+    1. Click on the word `TutorialTrial`. Visual studio will show a little red lightbulb icon to the left in the margin. Click on the lightbulb and there should be an option similar to “Implement Missing Members”. Select it and some code should appear.
+    2. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
+    3. The second part is the important part. This is the main method of our trial in which we define the majority of code that occurs in the trial.
+        1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
  
 2. Let’s start simple and just have it print something to the console.
-    a. Replace the “// your code goes here” with:
-        i. Debug.Log(“Trial Running”);
+    1. Replace the “// your code goes here” with:
+```csharp
+Debug.Log(“Trial Running”);
+```
 3. Now each trial will simply output that text, and then immediately move on to the next trial.
-4. We have to tell the ExperimentRunner to use this custom trial rather than the built-in one.
-    a. Open your TutorialExperimentRunner script.
-    b. The ExperimentRunner class has a method called TrialType which we can override to point it to our new custom Trial script.
-    c. Start typing the word “override”. After a few letters, Visual Studio will show you a popup with some suggestions. Use the arrow keys to scroll down to public override TrialType and hit return. Visual studio will automatically create this method for you.
-    d. We want it to point to our TutorialTrial script.
-    e. Edit the created method to read:
-        i. public override TrialType => typeof(TutorialTrial);
-    f. this means that when ExperimentRunner looks for its TrialType it will get the type of trial of your TutorialTrial. 
-    g. It should look like this
+4. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
+    1. Open your `TutorialExperimentRunner` script.
+    2. The `ExperimentRunner `class has a method called `TrialType `which we can override to point it to our new custom Trial script.
+    3. Start typing the word “override”. After a few letters, Visual Studio will show you a popup with some suggestions. Use the arrow keys to scroll down to public override TrialType and hit return. Visual studio will automatically create this method for you.
+    4. We want it to point to our TutorialTrial script.
+    5. Edit the created method to read:
+        1. public override TrialType => typeof(TutorialTrial);
+    6. this means that when ExperimentRunner looks for its TrialType it will get the type of trial of your TutorialTrial. 
+    7. It should look like this
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -181,24 +183,24 @@ public class TutorialExperimentRunner : ExperimentRunner
 
 Now that we have our trial structure set up, we need to create some objects to use as stimuli.
 1. Let’s first position our main Camera to 0,0,0, and have it pointing along the Z axis. 
-    a. Click the Main Camera in the scene and reset its transform component.
+    1. Click the Main Camera in the scene and reset its transform component.
 2. Let’s create the object that will be the model to which participants are trying to match.
-    a. Create a Capsule `GameObject`, Name it ModelObject
-    b. We want the model to be off to the side. 
-        i. Set its X position to 2
+    1. Create a Capsule `GameObject`, Name it ModelObject
+    2. We want the model to be off to the side. 
+        1. Set its X position to 2
 3. Let’s create the stimulus object
-    a. Create a 2nd Capsule `GameObject`, Name it SimulusObject
+    1. Create a 2nd Capsule `GameObject`, Name it SimulusObject
 4. Now we need a materials to change the stimulus color. 
-    a. To create material Right-click on folder > Create > Material
-    b. Create a 3 materials in the experiment folder, call them RedMaterial, BlueMaterial, GreenMaterial
-    c. For each material, in its inspector, click the little color next to the albedo, and change it to red/blue/green.
+    1. To create material Right-click on folder > Create > Material
+    2. Create a 3 materials in the experiment folder, call them RedMaterial, BlueMaterial, GreenMaterial
+    3. For each material, in its inspector, click the little color next to the albedo, and change it to red/blue/green.
 
 # Referencing GameObjects in your experiment
 
 Now that we’ve set up the objects and materials for our stimuli, we need to be able to reference them in our scripts. We use our experiment runner as our main window to our scene.
 1. Open the `TutorialExperimentRunner `script.
-a. Create public fields for the two capsules and the 3 materials.
-b. It should look like this:
+    1. Create public fields for the two capsules and the 3 materials.
+    2. It should look like this:
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -217,24 +219,24 @@ public class TutorialExperimentRunner : ExperimentRunner
 ```
 
 2. In the scene, click on the experiment object,
-    a. In the inspector you should see fields now. 
-    b. Drag the appropriate items into the fields
-    c. It should look like this:
+    1. In the inspector you should see fields now. 
+    2. Drag the appropriate items into the fields
+    3. It should look like this:
 
 ![Inspector for experiment object ](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image019.png)
 
 3. Now we need to reference these in our trial script. We could put this code inside our main coroutine method,  but this makes more sense in a setup method since it doesn’t happen during the trial, but rather before each trial.
-    a. Open the `TutorialTrial` script.
-    b. We want to override the `PreMethod `method, which is not a coroutine and is used for setting up a trial. It gets automatically called at the start of each trial.
+    1. Open the `TutorialTrial` script.
+    2. We want to override the `PreMethod `method, which is not a coroutine and is used for setting up a trial. It gets automatically called at the start of each trial.
 
 ```csharp
 public override void PreMethod() {}
 ```
 
-    c. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
-    d. Let’s create a field in `TutorialTrial` to store a reference to it.
-    e. The base `Trial` class already has a reference to it, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
-    f. We do the cast in the `PreMethod`. See the code below. 
+    3. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
+    4. Let’s create a field in `TutorialTrial` to store a reference to it.
+    5. The base `Trial` class already has a reference to it, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
+    6. We do the cast in the `PreMethod`. See the code below. 
  
 ```csharp
 public class TutorialTrial : Trial
@@ -252,14 +254,14 @@ public class TutorialTrial : Trial
 
 4. Now we can reference our scene’s objects to set them up. But how do we know what size, distance, and color to use? Our Trial object has a Data object that stores the values for each trial. We access our variables stored in this Data object to set up each trial properly. However, remember we defined distance as a block variable. We’ll set that up with our blocks later.
 5. Let’s set the color first.
-    a. We want to access the value for our Color variable for each trial:
+    1. We want to access the value for our Color variable for each trial:
 
 ```csharp
 string colorString = (string)Data[“Color”];
 ```
  
-        ii. note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
-        iii. Now we want a switch statement to set the stimulus’ material to the correct color. See the code below:
+    2. note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
+    3. Now we want a switch statement to set the stimulus’ material to the correct color. See the code below:
 6. Save and run the experiment. You should see it quickly run through the trials and the cylinder flashes different colors.
 7. Now let’s adjust the size in the `PreMethod `as well
 8. Your code should look something like this:
@@ -307,8 +309,8 @@ Now that we are properly setting up our trials, we need to allow the participant
 First lets implement the functionality to keep waiting until the spacebar key is pressed.
 1. Create a bool value called `trialComplete `and set it to false;
 2. We want to use a while loop that continues as long as the trial is not complete.
-    a. Remember to yield return inside the while loop so it waits to check each frame rather than hanging the program in an infinite loop.
-    b. Tip: If you ever get stuck in an infinite loop, press Control-Alt-Delete, open the task manager and close the Unity Editor program.
+    1. Remember to yield return inside the while loop so it waits to check each frame rather than hanging the program in an infinite loop.
+    2. Tip: If you ever get stuck in an infinite loop, press Control-Alt-Delete, open the task manager and close the Unity Editor program.
 3. Lets check if the spacebar key is pressed, and if so, set `trialComplete` to true. This will exit the while loop and finish the coroutine, which allows the program to continue.
 	 
 ```csharp
@@ -327,12 +329,12 @@ First lets implement the functionality to keep waiting until the spacebar key is
 
 4. Test out that it works. Unity only detects key presses when the “Game window” is the focus in the editor. So make sure to click on the game window if it’s not picking up your spacebar presses.
 5. Let’s listen to the `w`and `s` keys and increase/decrease the size of the stimulus accordingly
-    a. Add if statements for the keys. In this instance we want `GetKey` instead of `GetKeyDown` to check if the participant held the key down.
-    b. Adjust size of stimulus via its `transform.localScale`.
-        i. We’ll create a value to change the speed of resizing so we can adjust it later
-        ii. We resize it depending on how much time has passed since last frame. This will keep the speed consistent on slower computers.
-        iii. We’ll make add the size if W is pressed and reduce the size if S is pressed.
-        iv. Your code should look like this:
+    1. Add if statements for the keys. In this instance we want `GetKey` instead of `GetKeyDown` to check if the participant held the key down.
+    2. Adjust size of stimulus via its `transform.localScale`.
+        1. We’ll create a value to change the speed of resizing so we can adjust it later
+        2. We resize it depending on how much time has passed since last frame. This will keep the speed consistent on slower computers.
+        3. We’ll make add the size if W is pressed and reduce the size if S is pressed.
+        4. Your code should look like this:
  
 ```csharp
     protected override IEnumerator MainCoroutine() {
@@ -379,7 +381,7 @@ Although our trial’s are set up well, we still need to output the participant�
 Outputting data is similar to reading the values. Recall that we created a variable called SelectedSize. We want to output our value into that variable. We do that after the trial is complete, and since writing won’t span more than one frame we will override the `PostMethod()` which gets automatically called at the end of each trial.
 1. Override `PostMethod`
 2. We need to get and store the size the participant selected.
-    a. We can get the stiumulus’ local scale, and read its x value (since y and z will be identical)
+    1. We can get the stiumulus’ local scale, and read its x value (since y and z will be identical)
 3. We write that back to our Data Object:
 
 ```csharp
@@ -391,8 +393,8 @@ Data["SelectedSize"] = selectedSize;
 ![outputted data](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image032.png)
 
 5. When debug mode is checked, the output is saved in a debug file located in your assets folder:
-    a. Assets > BML_Debug > debug.csv.
-    b. Open it up and take a look to make sure the output is right.
+    1. Assets > BML_Debug > debug.csv.
+    2. Open it up and take a look to make sure the output is right.
 6. When debug mode is un-checked you can enter in values for the participant variables and save the file to disk for data analysis. Try it out!
 
 
@@ -401,12 +403,12 @@ Data["SelectedSize"] = selectedSize;
 Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrial` class. We create a script that inherits from Block. And we can overwrite all the same methods (except for the main coroutine – that’s the trial running).
 1. Create a new script, and name it `TutorialBlock`.
 2. Open the script.
-    a. Delete the start and update methods, and make it inherit from `Block` rather than `MonoBehaviour`.
-    b. Remember to use the appropriate namespace.
-    c. Fix the error by “implementing missing members”. The constructor will be automatically added.
+    1. Delete the start and update methods, and make it inherit from `Block` rather than `MonoBehaviour`.
+    2. Remember to use the appropriate namespace.
+    3. Fix the error by “implementing missing members”. The constructor will be automatically added.
 3. We need to let our experiment runner know that it should use our custom Block rather than the generic one. 
-    a. Open `TutorialExperimentRunnerScript`
-        i. Override `BlockType` to point to `TutorialBlock`.
+    1. Open `TutorialExperimentRunnerScript`
+        1. Override `BlockType` to point to `TutorialBlock`.
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -427,15 +429,15 @@ public class TutorialExperimentRunner : ExperimentRunner
 
 4. Go back to `TutorialBlock `script
 5. Override the custom block’s `PreMethod()` to set up the block
-    a. We want to read the Distance variable from the `Data` object. 
+    1. We want to read the Distance variable from the `Data` object. 
 
 ```csharp
 float distance = (float) Data["Distance"];
 ```
 
-    b. Note: A `Block`’s `Data` object only has access to block variables, not variables important only to trials. However, a `Trial` has access to both block and trial variables.
-    c. We want to move the stimulus to the different distances
-        i. We have to first get access to our custom experiment runner as before.
+    2. Note: A `Block`’s `Data` object only has access to block variables, not variables important only to trials. However, a `Trial` has access to both block and trial variables.
+    3. We want to move the stimulus to the different distances
+        1. We have to first get access to our custom experiment runner as before.
  
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
