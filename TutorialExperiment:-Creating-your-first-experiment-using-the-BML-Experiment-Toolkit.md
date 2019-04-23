@@ -92,25 +92,25 @@ The toolkit comes with a powerful system for setting up your experimental design
  
 ![Image of color variable](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image005.png)
 
-    6. Let’s create our Distance variable. In this case we want to do all the trials at one distance, and then do all the trials at another distance. So in this case we want to distance to be a blocked variable.
-        1. Create a float independent variable.
-        2. Name it Distance
-        3. Check block
-        4. Choose balanced
-        5. Add values 1,2,3
-    7. Let’s create our size variable. 
-        1. Create a float independent variable
-        2. Name it Size
-        3. Uncheck Block
-        4. Choose balanced
-        5. Add values 1, 1.5, 2.
-    8. We want to record the participants gender and age. 
-    9. Create a String Participant variable named Gender
-        1. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
-        2. Type in Male, Female, Other
-    10. Create an int Participant variable named Age.
-        1. Keep Constrain values unchecked so we can type in their age.
-    11. We want to record how closely the participants match the size of the stimulus. We’ll record that in a float dependent variable called SelectedSize. The default value will be assigned to any missing values in case of problems or stopping the experiment early.
+5. Let’s create our Distance variable. In this case we want to do all the trials at one distance, and then do all the trials at another distance. So in this case we want to distance to be a blocked variable.
+    1. Create a float independent variable.
+    2. Name it Distance
+    3. Check block
+    4. Choose balanced
+    5. Add values 1,2,3
+7. Let’s create our size variable. 
+    1. Create a float independent variable
+    2. Name it Size
+    3. Uncheck Block
+    4. Choose balanced
+    5. Add values 1, 1.5, 2.
+8. We want to record the participants gender and age. 
+9. Create a String Participant variable named Gender
+    1. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
+    2. Type in Male, Female, Other
+10. Create an int Participant variable named Age.
+    1. Keep Constrain values unchecked so we can type in their age.
+11. We want to record how closely the participants match the size of the stimulus. We’ll record that in a float dependent variable called SelectedSize. The default value will be assigned to any missing values in case of problems or stopping the experiment early.
 5. Finally, we want to randomize the trial order completely.
     1. In the top of the config file
         1. Check Shuffle Trial Order
