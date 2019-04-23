@@ -400,7 +400,7 @@ Data["SelectedSize"] = selectedSize;
 
 # Defining Blocks
 
-Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrial` class. We create a script that inherits from Block. And we can overwrite all the same methods (except for the main coroutine – that’s the trial running).
+Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrial` class. We create a script that inherits from `Block`. And we can overwrite all the same methods (except for the main coroutine – that’s the trial running).
 1. Create a new script, and name it `TutorialBlock`.
 2. Open the script.
     1. Delete the start and update methods, and make it inherit from `Block` rather than `MonoBehaviour`.
