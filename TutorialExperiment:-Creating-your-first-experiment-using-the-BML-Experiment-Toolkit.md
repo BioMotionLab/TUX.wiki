@@ -435,9 +435,9 @@ public class TutorialExperimentRunner : ExperimentRunner
 float distance = (float) Data["Distance"];
 ```
 
-    2. Note: A `Block`’s `Data` object only has access to block variables, not variables important only to trials. However, a `Trial` has access to both block and trial variables.
-    3. We want to move the stimulus to the different distances
-        1. We have to first get access to our custom experiment runner as before.
+6. Note: A `Block`’s `Data` object only has access to block variables, not variables important only to trials. However, a `Trial` has access to both block and trial variables.
+7. We want to move the stimulus to the different distances
+    1. We have to first get access to our custom experiment runner as before.
  
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
