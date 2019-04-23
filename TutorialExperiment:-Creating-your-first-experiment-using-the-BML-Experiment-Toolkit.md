@@ -260,11 +260,11 @@ public class TutorialTrial : Trial
 string colorString = (string)Data[“Color”];
 ```
  
-    2. note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
-    3. Now we want a switch statement to set the stimulus’ material to the correct color. See the code below:
-6. Save and run the experiment. You should see it quickly run through the trials and the cylinder flashes different colors.
-7. Now let’s adjust the size in the `PreMethod `as well
-8. Your code should look something like this:
+6. note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
+7. Now we want a switch statement to set the stimulus’ material to the correct color. See the code below:
+8. Save and run the experiment. You should see it quickly run through the trials and the cylinder flashes different colors.
+9. Now let’s adjust the size in the `PreMethod `as well
+10. Your code should look something like this:
 
 ```csharp
     public override void PreMethod() {
