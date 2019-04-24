@@ -5,3 +5,5 @@ Tutorials are in the documentation folder of the GitHub Repository
 * Advanced tutorials coming soon.
 
 Also check out the SampleSimpleExperiment located in the main framework folder. There is a sample scene with a very basic experiment set up.
+
+Download the latest [Release](https://github.com/BioMotionLab/ExperimentalFramework/releases)
