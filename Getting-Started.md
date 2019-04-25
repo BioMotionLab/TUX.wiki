@@ -1,4 +1,4 @@
-The best place to start is by completing the TutorialExperiment Tutorial, which should Guide you through the basics of how to use the toolkit. 
+The best place to start is by completing the TutorialExperiment Tutorial, which should guide you through the basics of how to use the toolkit. 
 
 Tutorials are in the documentation folder of the GitHub Repository
 * [TutorialExperiment](https://github.com/BioMotionLab/ExperimentalFramework/wiki/TutorialExperiment:-Creating-your-first-experiment-using-the-BML-Experiment-Toolkit): Creating your first experiment (Start here)
