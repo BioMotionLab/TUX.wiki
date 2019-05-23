@@ -1,11 +1,11 @@
-In the Extras folder inside the main toolkit folder, there are some useful tool that might be useful for running experiments. They are provided “as is” and are not documented. These tools were created to solve common  problems in our own experiments that we thought might be of use to others.
+In the Extras folder inside the main toolkit folder, there are some useful tools that might be useful for running experiments. They are provided “as is” and are not documented. These tools were created to solve common problems in our own experiments that we thought might be of use to others.
 Here is a brief list of the extras
 
 ### BlackScreenFlasher 
 
-this tool is useful for presenting a black screen to the camera or VR headset for a specified time. 
+this tool presents a black screen to the camera or VR headset for a specified time. 
 
-This might be useful for vision experiments or experiments where you’d like to present a blank delay between two stimuli.
+This might be useful for for experiments where you’d like to present a blank delay between two stimuli.
 
 ### Instructions
 
