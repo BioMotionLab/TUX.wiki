@@ -153,9 +153,10 @@ Now that we have configured the design of our experiment and set up our experime
     3. The second part is the important part. This is the main method of our trial in which we define the majority of code that occurs in the trial.
         1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
  
-2. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following:
+2. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to yield return null at the end.
 ```csharp
 Debug.Log(“Trial Running”);
+yield return null;
 ```
 3. Now each trial will simply output that text, and then immediately move on to the next trial.
 4. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
