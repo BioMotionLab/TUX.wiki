@@ -155,8 +155,14 @@ Now that we have configured the design of our experiment and set up our experime
  
 2. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to yield return null at the end.
 ```csharp
-Debug.Log(“Trial Running”);
-yield return null;
+
+public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
+    }
+
+protected override IEnumerator MainCoroutine() {
+    Debug.Log(“Trial Running”);
+    yield return null;
+}
 ```
 3. Now each trial will simply output that text, and then immediately move on to the next trial.
 4. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
