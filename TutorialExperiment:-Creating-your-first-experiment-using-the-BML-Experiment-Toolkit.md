@@ -149,17 +149,17 @@ Now that we have configured the design of our experiment and set up our experime
  
 1. Notice how Visual Studio is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors (including Visual Studio) can solve this easily.
     1. Click on the word `TutorialTrial`. Visual studio will show a little red lightbulb icon to the left in the margin. Click on the lightbulb and there should be an option similar to “Implement Missing Members”. Select it and some code should appear.
-    2. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
+2. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
 
 ```csharp
 public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
 }
 ```
 
-    3. The second part is the important part. This is the `MainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
-        1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
+3. The second part is the important part. This is the `MainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
+    1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
  
-2. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to yield return null at the end.
+4. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to yield return null at the end.
 
 ```csharp
 public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
@@ -171,8 +171,8 @@ protected override IEnumerator MainCoroutine() {
 }
 ```
 
-3. Now each trial will simply output that text, and then immediately move on to the next trial.
-4. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
+5. Now each trial will simply output that text, and then immediately move on to the next trial.
+6. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
     1. Open your `TutorialExperimentRunner` script.
     2. The `ExperimentRunner `class has a method called `TrialType `which we can override to point it to our new custom Trial script.
     3. Start typing the word “override”. After a few letters, Visual Studio will show you a popup with some suggestions. Use the arrow keys to scroll down to public override TrialType and hit return. Visual studio will automatically create this method for you.
