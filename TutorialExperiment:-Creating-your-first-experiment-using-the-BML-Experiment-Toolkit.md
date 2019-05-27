@@ -236,7 +236,7 @@ public override void PreMethod() {}
 
     3. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
     4. Let’s create a field in `TutorialTrial` to store a reference to it.
-    5. The base `Trial` class already has a reference to it, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
+    5. The base `Trial` class already has a reference to it named `Runner`, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
     6. We do the cast in the `PreMethod`. See the code below. 
  
 ```csharp
@@ -248,7 +248,7 @@ public class TutorialTrial : Trial
     TutorialExperimentRunner tutorialRunner;
 
     public override void PreMethod() {
-        tutorialRunner = (TutorialExperimentRunner)runner;
+        tutorialRunner = (TutorialExperimentRunner)Runner;
     }
 }
 ```
@@ -269,7 +269,7 @@ string colorString = (string)Data[“Color”];
 
 ```csharp
     public override void PreMethod() {
-        tutorialRunner = (TutorialExperimentRunner)runner;
+        tutorialRunner = (TutorialExperimentRunner)Runner;
 
         //Get this trial's value for the Color variable
         string colorString = (string) Data["Color"];
@@ -452,7 +452,7 @@ public class TutorialBlock : Block
 
     public override void PreMethod() {
         //Get reference to custom ExperimentRunner
-        TutorialExperimentRunner tutorialRunner = (TutorialExperimentRunner) runner;
+        TutorialExperimentRunner tutorialRunner = (TutorialExperimentRunner)Runner;
 
         //Get value of distance for this block.
         float distance = (float) Data["Distance"];
