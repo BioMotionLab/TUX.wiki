@@ -74,6 +74,7 @@ The toolkit comes with a powerful system for setting up your experimental design
         1. Create > BML Assets > Variable Configuration
         2. This creates a new asset. 
         3. Name it TutorialConfig.
+        4. Ensure the settings are set up properly at the bottom of the Config File's inspector. If not, drag the default settings in from the Data folder.
 2. Clicking on our config file reveals an inspector with several options. For more detail on what these settings do please see the main documentation. Notice how there are sections for different types of variables. Briefly:
     1. Independent variables: any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
     2. Dependent variables: outputs or measurements from your experiment (i.e. response time, selection etc.)
