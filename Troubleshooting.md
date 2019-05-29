@@ -8,3 +8,12 @@
 
 #### I'm getting compile errors
 * Make sure your project settings are set up for API Compatibility Level is set to .Net 4.x. (Edit > Project Settings > Player > Other Settings)
+
+#### I'm getting argument exceptions about columns missing
+* Make sure you've spelled your variables and your access correctly. These errors are usually due to mismatch between the spelling of a variable in your Variable Config file vs Trial code. For example if you spelled your variable "Color" but accessed it using the following code:
+
+```csharp
+Data["Colour"]
+```
+
+You will get an Argument exception.
