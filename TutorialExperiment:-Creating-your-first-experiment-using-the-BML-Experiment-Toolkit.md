@@ -399,6 +399,7 @@ Outputting data is similar to reading the values. Recall that we created a varia
 3. We write that back to our Data Object:
 
 ```csharp
+float selectedSize = tutorialRunner.Stimulus.transform.localScale.x;
 Data["SelectedSize"] = selectedSize;
 ```
 
@@ -463,7 +464,7 @@ public class TutorialBlock : Block
         : base(runner, trialTable, identity, trialType, dataRow) {
     }
 
-    public override void PreMethod() {
+    protected override void PreMethod() {
         //Get reference to custom ExperimentRunner
         TutorialExperimentRunner tutorialRunner = (TutorialExperimentRunner)Runner;
 
