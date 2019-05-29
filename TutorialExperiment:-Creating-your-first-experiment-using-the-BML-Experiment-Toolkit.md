@@ -244,7 +244,7 @@ public class TutorialExperimentRunner : ExperimentRunner
     2. We want to override the `PreMethod `method, which is not a coroutine and is used for setting up a trial. It gets automatically called at the start of each trial.
 
 ```csharp
-public override void PreMethod() {}
+protected override void PreMethod() {}
 ```
 
     3. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
@@ -260,7 +260,7 @@ public class TutorialTrial : Trial
 
     TutorialExperimentRunner tutorialRunner;
 
-    public override void PreMethod() {
+    protected override void PreMethod() {
         tutorialRunner = (TutorialExperimentRunner)Runner;
     }
 }
@@ -281,7 +281,7 @@ string colorString = (string)Data[“Color”];
 10. Your code should look something like this:
 
 ```csharp
-    public override void PreMethod() {
+    protected override void PreMethod() {
         tutorialRunner = (TutorialExperimentRunner)Runner;
 
         //Get this trial's value for the Color variable
