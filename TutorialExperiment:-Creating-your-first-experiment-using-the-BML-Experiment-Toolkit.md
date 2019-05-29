@@ -250,7 +250,7 @@ public override void PreMethod() {}
     3. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
     4. Let’s create a field in `TutorialTrial` to store a reference to it.
     5. The base `Trial` class already has a reference to it named `Runner`, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
-    6. We do the cast in the `PreMethod`. See the code below. 
+    6. We do the cast in the `PreMethod`. See the code below (some previous code not shown). 
  
 ```csharp
 public class TutorialTrial : Trial
