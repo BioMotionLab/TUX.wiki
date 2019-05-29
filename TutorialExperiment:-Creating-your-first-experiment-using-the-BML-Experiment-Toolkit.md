@@ -14,6 +14,11 @@ Note: This tutorial, for simplicity, does not teach best coding practices. It is
 * Have the Visual Studio Unity Tools extension installed.
 * [Highly recommended] Using JetBrains Resharper Plugin for Visual Studio. Resharper also has its own Unity Extension for unity-specific help. It makes your coding life way easier and saves a ton of time. It keeps your code clean and suggests changes/problems that may come up.
 
+#Solving Problems You May Encounter
+1. Check the Troubleshooting page of this wiki.
+2. Check syntax and spelling. Many errors are due to this
+3. Compare your code to the completed Tutorial Project located in the documentation folder of the repository.
+
 # Create a new experiment
 Set up a new experiment for the project:
 1. Create a new Unity Project
