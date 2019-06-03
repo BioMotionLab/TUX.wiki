@@ -6,6 +6,14 @@
 * Make sure the class name matches the filename exactly. `MonoBehaviour`s require this.
 * Make sure there are not syntax errors in any code in your project. One error will prevent unity from dragging `MonoBehaviour`s to objects.
 
+#### My Experiment runs, but doesn't seem to call my custom `Block` or `Trial` scripts
+* Make sure in your custom ExperimentRunner class that you've defined the TrialType and BlockType properly
+
+```csharp
+public override Type TrialType => typeof(MyCustomTrialScript);
+public override Type BlockType => typeof(MyCustomBlockScript)
+```
+
 #### I'm getting compile errors
 * Make sure your project settings are set up for API Compatibility Level is set to .Net 4.x. (Edit > Project Settings > Player > Other Settings)
 
