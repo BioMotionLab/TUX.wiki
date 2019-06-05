@@ -19,3 +19,10 @@ public override Type BlockType => typeof(MyCustomBlockScript)
 
 #### I'm getting argument exceptions about columns missing
 * Make sure you've spelled your variables and your access correctly. These errors are usually due to mismatch between the spelling of a variable in your Variable Config file vs Trial code. For example if you spelled your variable "Color" but accessed it using `Data["Colour"]`, you will get an `ArgumentException`.
+
+#### How can I access the current trial or block index, or the total number of trials?
+* The toolkit is designed specifically so that you don't have to ever worry about this. 
+* If you find yourself wanting to use these numbers, it's probably a sign that you aren't designing things simply.
+* One example: "I want to show instructions after every repetition through the trials, and there are 8 trials, so I need to know the index so I can show instructions on the right trial."
+    * Solution: Convert to a block, and show instructions at the start of every block.
+
