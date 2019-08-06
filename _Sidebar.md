@@ -32,6 +32,8 @@
 
 [Logging](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Logging)
 
+[Building as .exe](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Building-projects)
+
 [Customizing Further](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Customizing-further)
 
 [Extras](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Extras)
