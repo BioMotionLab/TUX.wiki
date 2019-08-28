@@ -16,38 +16,28 @@ To set up your experimental design you need to define your variables. Create a n
 
 Figure 2: A screenshot of the variable creation inspector.
 
-## Configuring Variables
+# Configuring Variables
 To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
 To delete a variable from the list click the Delete Variable button
 Your changes will be saved automatically.
 
-### Types of Variables
-
-#### Independent Variables
-Variables whose values change over the course of the experiment. Normal independent variables' values vary each trial, whereas blocked independent variables vary only over blocks of trials (several trials in a row have the same value). (e.g. which stimulus, color of stimulus, experimental conditions, etc.)
-
-#### Dependent Variables
-Variables whose values are calculated or measured during the experiment. (e.g. reaction time, selected value, etc.)
-
-## Participant Variables
-Variables whose values are measured once per participant (e.g. gender, age, etc.)
-
-## Variable options
-
 ### Name
-
 You must name your variables. This will be how you access their values within your trials. I recommend using one-word names, or joining words using underscores. Do not use any special characters or punctuation.
-Datatype
 
-Once created, you cannot modify this variable’s datatype. This lets Unity know what kind of data to expect. To get a value from a variable in a trial you must know its datatype to avoid errors. Currently, supported datatypes include:
+### Datatype
+Once created, you cannot modify this variable’s datatype. This lets Unity know what kind of data to expect. Currently, supported datatypes include:
 * Int
 * Float
 * String
 * GameObject
 * Vector3
+Although a bit difficult, you can add support for your own types if desired.
 
 ### Variable Type
 Independent and dependent variables are treated differently. Independent variables define your experimental structure, and dependent variables are values that determined from responses or measurements during each trial
+
+# Independent Variables
+Variables whose values change over the course of the experiment. Normal independent variables' values vary each trial, whereas blocked independent variables vary only over blocks of trials (several trials in a row have the same value). (e.g. which stimulus, color of stimulus, experimental conditions, etc.)
 
 ## Independent variable options:
 
@@ -128,10 +118,16 @@ Define the levels of each variable. You must define at least one value.
 ### Probability
 Only visible when custom probability mixing type is selected. This is where you define your probability of each value being picked.
 
+# Dependent Variables
+Variables whose values are calculated or measured during the experiment. (e.g. reaction time, selected value, etc.)
+
 ## Dependent variable options:
 
 ### Default value
 This is the value given to your dependent variables in case there is no response given, or the variable is not updated in your trial. This can be left blank if desired.
+
+# Participant Variables
+Variables whose values are measured once per participant (e.g. gender, age, etc.)
 
 ## Participant variable options:
 
@@ -141,10 +137,10 @@ When checked forces values to be among a specified set of values.
 ### Values
 These are the set of values that are allowed when Constrain Values is checked.
 
-## Settings
+# Settings
 You can modify the default settings here (advanced users only). Copy the default settings, edit them, and drag the new settings object here.
 
-## Add Config file to Experiment Runner
+# Adding Config file to ExperimentRunner
 
 When complete, drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
 
