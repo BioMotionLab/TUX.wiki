@@ -10,7 +10,9 @@ Some settings are required:
 # Configuring your experimental design
 To set up your experimental design you need to define your variables. Create a new Config file from the create asset /BML Asset menu. It will appear in your project’s Assets folder. You can also access this menu by right-clicking on a folder in your project and navigate to Create/BML Assets.
 
-![Experimental Design Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/image002.png)
+![VariableConfigurationFile Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/variableConfig.png)
+
+
 
 Figure 2: A screenshot of the variable creation inspector.
 
