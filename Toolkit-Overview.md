@@ -14,5 +14,5 @@ Steps to Creating an experiment:
 3. Create and set up a VariableConfiguration file
 4. Create a custom ExperimentRunner class and drag it on a GameObject.
 5. Create a custom Trial Class, override at minimum the MainCoroutine() method for custom behavior
-6. Point ExperimentRunner to the custom Trial class you created.
+6. Reference the custom Trial class you created in the ExperimentRunner's inspector.
 7. Open the Runner window, press play in Unity, and run the experiment.
