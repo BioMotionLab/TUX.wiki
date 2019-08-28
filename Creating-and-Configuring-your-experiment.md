@@ -17,8 +17,16 @@ Figure 2: A screenshot of the variable creation inspector.
 # Randomization and Repetition
 At the top of this inspector you can adjust randomization and repetition settings.
 
-# Shuffle Trial Order
-# Shuffle Differently for Each block
+### Randomization Mode
+* None: No Randomization
+* Randomize but same order in each block: Trial order is randomized but is consistent across blocks.
+* Randomize all: Trial order is completely randomized across blocks
+
+### Repeat Trials in block
+Each trial is repeated multiple times within each block
+
+### Repeat All Blocks
+Runs through blocks multiple times.
 
 # Configuring Variables
 To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
@@ -88,6 +96,8 @@ Example2: For a variable with 2 values, and another variable with 3 values the f
 |5|1|2|
 |6|2|3|
 
+Note that adding looped variables occurs before adding balanced variables, so all looped variables as a group are essentially treated as one balanced variable.
+
 #### Even Probability:
 Each trial will have a randomly selected value for this variable, with the same probability for each value.
 
@@ -130,16 +140,22 @@ Variables whose values are calculated or measured during the experiment. (e.g. r
 ### Default value
 This is the value given to your dependent variables in case there is no response given, or the variable is not updated in your trial. This can be left blank if desired.
 
+Tip: Dependent variables can also be used as input constants if you want them to also appear in your output file. Just set default value to constant and don't write to it.
+
 # Participant Variables
 Variables whose values are measured once per participant (e.g. gender, age, etc.)
+
+The interface will prompt you to enter values at the start of each session.
 
 ## Participant variable options:
 
 ### Constrain Values
-When checked forces values to be among a specified set of values.
+When checked, forces values to be among a specified set of values.
 
 ### Values
 These are the set of values that are allowed when Constrain Values is checked.
+
+# Advanced
 
 # Settings
 You can modify the default settings here (advanced users only). Copy the default settings, edit them, and drag the new settings object here.
