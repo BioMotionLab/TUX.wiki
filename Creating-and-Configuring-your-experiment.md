@@ -16,15 +16,17 @@ To set up your experimental design you need to define your variables. Create a n
 
 Figure 2: A screenshot of the variable creation inspector.
 
-### Configuring Variables
+## Configuring Variables
 To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
 To delete a variable from the list click the Delete Variable button
 Your changes will be saved automatically.
 
-## Independent Variables
+### Types of Variables
+
+#### Independent Variables
 Variables whose values change over the course of the experiment. Normal independent variables' values vary each trial, whereas blocked independent variables vary only over blocks of trials (several trials in a row have the same value). (e.g. which stimulus, color of stimulus, experimental conditions, etc.)
 
-## Dependent Variables
+#### Dependent Variables
 Variables whose values are calculated or measured during the experiment. (e.g. reaction time, selected value, etc.)
 
 ## Participant Variables
