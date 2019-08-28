@@ -12,9 +12,13 @@ To set up your experimental design you need to define your variables. Create a n
 
 ![VariableConfigurationFile Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/variableConfig.png)
 
-
-
 Figure 2: A screenshot of the variable creation inspector.
+
+# Randomization and Repetition
+At the top of this inspector you can adjust randomization and repetition settings.
+
+# Shuffle Trial Order
+# Shuffle Differently for Each block
 
 # Configuring Variables
 To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
