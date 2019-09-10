@@ -2,7 +2,7 @@
 
 ## Experiment Runner
 
-The `ExperimentRunner` `MonoBehaviour` Script is the main connection point between the experimental system and your unity scene. This script interfaces with the Experiment Runner Window to control and set up your experiment.
+The `ExperimentRunner` `MonoBehaviour` Script is the main connection point between the experimental system and your unity scene. This script interfaces with the Experiment Runner GUI to control and set up your experiment.
 `ExperimentRunner` is an abstract class, meaning you need to create your own unique version of it for each experiment. To create a custom `ExperimentRunner` script, create a new C# script, and have it inherit from `ExperimentRunner` rather than `MonoBehaviour`. You will be prompted by visual studio to import the proper namespace.
 
 Now, within this script you can declare public fields for any references to other unity objects in your scene that may be required. 
