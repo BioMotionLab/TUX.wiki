@@ -21,17 +21,13 @@ The `ExperimentPart` type has three subtypes:
 * `Trial`
     * Runs main logic of experiment (stimulus presentation, data collection, etc.)
 
-These parts come pre-defined with all the behavior you need to run a simple experiment. The only undefined behavior is what happens during a trial. At the bare minimum you need to create a custom `Trial` script to define its behavior.
+These parts come pre-defined with all the behavior you need to run a simple experiment. You can create your own subclasses of these scripts to customize behaviour.
 
 When you customize behavior for your `Experiment`, `Block`, `Trial` (required) scripts, you need to tell the `ExperimentRunner` to point to those scripts rather than the default. You tell the `ExperimentRunner` about your custom `ExperimentPart`s using the following procedure:
-Inside your custom `ExperimentRunner` script:
-```csharp
-public override Type TrialType => typeof(YourCustomTrialScript);
-public override Type BlockType => typeof(YourCustomBlockScript);
-public override Type ExperimentType => typeof(YourCustomExperimentScript);
-```
-Doing this will allow you to define custom behavior in the trials, blocks, and experiments that are automatically created for you by the framework. 
+Inside your custom `ExperimentRunner`'s inspector, drag the appropriate script file into the appropriate field in the "Script References: section.
 
+
+# Customizing Script Behaviour
 To define custom behavior inside your custom `ExperimentPart`s, the framework automatically calls several methods that you can override to implement your own behavior. 
 
 In call order:
