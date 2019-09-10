@@ -8,7 +8,14 @@ public class MyTrial : Trial {
 }  
 ```
 
-However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method and an overriden MainCoroutine method). The added constructor forwards its job up to the main `Trial` class (`base`), so you don’t have to worry about it. The MainCoroutine() area is where you define your custom code to run during a trial. 
+However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method and an overriden MainCoroutine method). 
+
+The added constructor forwards its job up to the main `Trial` class (`base`), so you don’t have to worry about it. Constructors are the way Object Oriented Programming languages create objects. 
+
+
+# The MainCoroutine method
+
+The `MainCoroutine()` method is where you define the majority of your custom code to run during a trial. 
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -30,13 +37,13 @@ Remember, that the code defined in your custom `Trial` script is general for all
 As a rule of thumb, it’s a good idea to follow the following structure:
 
 #### In PreMethod():
-* Cast the runner object to your custom type, store in field so it can be used below.
+* Cast the runner object to your custom type, store in field so it can be used below. (could also be in constructor)
 * Access your independent variables to set up trial.
 * Set up your environment for each trial.
 * Set up stimuli, other variables.
 
 #### In PreCoroutine():
-* Show trial-specific instructions.
+* Show trial-specific instructions for a given time.
 * Wait for user to do something before trial starts.
 * Remember to yield return. (see coroutine section in this guide)
 
