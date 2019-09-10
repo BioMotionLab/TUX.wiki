@@ -14,12 +14,12 @@ The `ExperimentRunner` also needs a reference to a variable configuration file (
 The experiment is separated into several parts that are nested together
 
 The `ExperimentPart` type has three subtypes:
-`Experiment` (usually only one)
-	Creates and runs all blocks
-`Block`
-	Creates and runs trials in block
-`Trial`
-	Runs main logic of experiment (stimulus presentation, data collection, etc.)
+* `Experiment` (usually only one)
+    * Creates and runs all blocks
+* `Block`
+    * Creates and runs trials in block
+* `Trial`
+    * Runs main logic of experiment (stimulus presentation, data collection, etc.)
 
 These parts come pre-defined with all the behavior you need to run a simple experiment. The only undefined behavior is what happens during a trial. At the bare minimum you need to create a custom `Trial` script to define its behavior.
 
