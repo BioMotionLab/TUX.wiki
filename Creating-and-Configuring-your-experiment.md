@@ -155,13 +155,13 @@ When checked, forces values to be among a specified set of values.
 ### Values
 These are the set of values that are allowed when Constrain Values is checked.
 
-# Advanced
-
-# Settings
-You can modify the default settings here (advanced users only). Copy the default settings, edit them, and drag the new settings object here.
 
 # Adding Config file to ExperimentRunner
 
 When complete, drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
 
 The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
+
+# Advanced Options
+
+There are several advanced options available for further customization. Please see the section on Advanced for more information
