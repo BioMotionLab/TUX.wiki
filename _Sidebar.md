@@ -30,6 +30,8 @@
 
 # Advanced
 
+[Advanced Options](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Advanced-options)
+
 [Logging](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Logging)
 
 [Building as .exe](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Building-projects)
