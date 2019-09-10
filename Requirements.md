@@ -22,14 +22,15 @@ Basic coding experience with C# and Unity. At the bare minimum you should know a
 * Compatible with Unity 2019.1 or later.
 * Compatible with SteamVR (although works fine without VR).
 ## Suggested tools:
-* Visual Studio 2017
-    * Visual Studio Unity Tools extension installed.
-* [Highly recommended] JetBrains Resharper Plugin for Visual Studio. 
-    * Free for students.
-    * It makes your coding life way easier and saves a ton of time. It keeps your code clean and suggests changes/problems that may come up.
-    * Resharper also has its own Unity Extension for unity-specific help.
-    * https://www.jetbrains.com/resharper/
-* JetBrains Rider IDE [Replacement for Visual Studio]
+* [Highly Recommended] JetBrains Rider IDE
     * By same company that makes Resharper. 
     * Similar IDE to visual studio but more lightweight and tailored to unity very heavily. 
     * Has Resharper Built-In.
+* Visual Studio 2017 with JetBrains Resharper Plugin
+    * Visual Studio Unity Tools extension installed.
+    * Resharper Plugin Installed
+        * Free for students.
+        * It makes your coding life way easier and saves a ton of time. It keeps your code clean and suggests changes/problems that may come up.
+        * Resharper also has its own Unity Extension for unity-specific help.
+        * https://www.jetbrains.com/resharper/
+ 
