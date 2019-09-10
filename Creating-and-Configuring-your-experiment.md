@@ -5,7 +5,7 @@ Creating a new experiment is best done in a new project.
 Some settings are required:
 1. API compatibility level to .NET 4.0
 2. Scripting Runtime Version .Net 4.x Equivalent
-3. Import the latest release of the toolkit .unitypackage.
+3. Import the latest release of the toolkit [.unitypackage file].
 
 # Configuring your experimental design
 To set up your experimental design you need to define your variables. Create a new Config file from the create asset /BML Asset menu. It will appear in your project’s Assets folder. You can also access this menu by right-clicking on a folder in your project and navigate to Create/BML Assets.
