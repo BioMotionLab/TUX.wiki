@@ -6,6 +6,10 @@ This tutorial will guide you through the basic steps to make a simple experiment
 The finished project from this tutorial can be found in the documentation folder for reference.
 Note: This tutorial, for simplicity, does not teach best coding practices. It is designed to show the basic functionality of the experiment framework, and in some instances purposely uses poor practices to increase clarity.
 
+# Updates
+
+* Updated to v0.10.0b.
+
 # Requirements
 
 * See Requirements section in main documentation for a more exhaustive list and tips on setting up unity.
