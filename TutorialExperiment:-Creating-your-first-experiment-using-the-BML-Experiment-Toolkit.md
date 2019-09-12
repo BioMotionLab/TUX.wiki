@@ -314,7 +314,7 @@ First lets implement the functionality to keep waiting until the spacebar key is
 3. Lets check if the spacebar key is pressed, and if so, set `trialComplete` to true. This will exit the while loop and finish the coroutine, which allows the program to continue.
 	 
 ```csharp
-   protected override IEnumerator MainCoroutine() {
+   protected override IEnumerator RunMainCoroutine() {
         bool trialComplete = false;
         while (!trialComplete) {
             if (Input.GetKeyDown(KeyCode.Space)) {
@@ -337,7 +337,7 @@ First lets implement the functionality to keep waiting until the spacebar key is
         4. Your code should look like this:
  
 ```csharp
-    protected override IEnumerator MainCoroutine() {
+    protected override IEnumerator RunMainCoroutine() {
         bool trialComplete = false;
         while (!trialComplete) {
             if (Input.GetKeyDown(KeyCode.Space)) {
@@ -385,8 +385,10 @@ Outputting data is similar to reading the values. Recall that we created a varia
 3. We write that back to our Data Object:
 
 ```csharp
-float selectedSize = tutorialRunner.Stimulus.transform.localScale.x;
-Data["SelectedSize"] = selectedSize;
+protected override void PostMethod() {
+    float selectedSize = tutorialRunner.Stimulus.transform.localScale.x;
+    Data["SelectedSize"] = selectedSize;
+}
 ```
 
 4. Run the experiment, and make sure it gets updated in the runner window’s table;
@@ -408,17 +410,13 @@ Recall that we set up the distance variable as a block variable. We can define b
     2. Remember to use the appropriate namespace.
     3. Fix the error by “implementing missing members”. The constructor will be automatically added.
 3. We need to let our experiment runner know that it should use our custom Block rather than the generic one. 
-    1. Open `TutorialExperimentRunnerScript`
-        1. Override `BlockType` to point to `TutorialBlock`.
+    1. Drag your `TutorialBlock `script into the script references section of your `ExperimentRunner`'s inspector like we did for the `TutorialTrial` script
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
 
 public class TutorialExperimentRunner : ExperimentRunner
 {
-    public override Type TrialType => typeof(TutorialTrial);
-    public override Type BlockType => typeof(TutorialBlock);
-
     public GameObject Stimulus;
     public GameObject Model;
 
@@ -446,8 +444,8 @@ using UnityEngine;
 
 public class TutorialBlock : Block
 {
-    public TutorialBlock(ExperimentRunner runner, DataTable trialTable, string identity, Type trialType, DataRow dataRow) 
-        : base(runner, trialTable, identity, trialType, dataRow) {
+    public TutorialBlock(ExperimentRunner runner, DataTable trialTable, DataRow dataRow) 
+        : base(runner, trialTable, dataRow) {
     }
 
     protected override void PreMethod() {
