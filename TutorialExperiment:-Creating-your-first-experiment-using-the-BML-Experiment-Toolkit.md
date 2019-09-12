@@ -109,67 +109,64 @@ The toolkit comes with a powerful system for setting up your experimental design
     3. Uncheck Block
     4. Choose balanced
     5. Add values 1, 1.5, 2.
-8. We want to record the participants gender and age. 
-9. Create a String Participant variable named Gender
+8. We want to record each participant's gender and age. 
+9. Create a string participant variable named Gender
     1. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
     2. Type in Male, Female, Other
 10. Create an int Participant variable named Age.
     1. Keep Constrain values unchecked so we can type in their age.
 11. We want to record how closely the participants match the size of the stimulus. We’ll record that in a float dependent variable called SelectedSize. The default value will be assigned to any missing values in case of problems or stopping the experiment early.
 5. Finally, we want to randomize the trial order completely.
-    1. In the top of the config file
-        1. Check Shuffle Trial Order
-        2.Check Shuffle Differently For Each Block
-        3. We don’t want to repeat anything so leave Repeat empty.
-6. We have to tell our ExperimentRunner GameObject where to find the config file. 
-    1. Click on the GameObject, and then drag the config file into the appropriate field in the inspector.
+    1. In the top of the config file inspector
+        1. For Randomization mode, select `RandomizeCompletely`
+        3. We don’t want to repeat anything so leave Repeat settings at 1.
+6. We have to tell our `ExperimentRunner` GameObject where to find the config file. 
+    1. Click on the GameObject with the `ExperimentRunner` script attached, and then drag the newly created config file into the appropriate field in the inspector.
  
 # Test out our experiment design using basic components
 
 The BML toolkit comes with pre-made parts of experiments already defined to let you get up and started quickly. Lets test out if everything is working as expected before moving forward.
-1. Open the BML Menu, and Open the Experiment Runner Window. 
+1. Open the BML runner window by clicking on the BML menu, and select Runner Window. 
 2. Press play in the editor. You’ll see the window show some controls. 
-3. Keep it Debug Mode checked. Debug mode is useful to check functionality during development.
-4. Click Confirm Order, which selects the first possible order in which to present the blocks. This order is important when counterbalancing block order between participants.
-5. Press Start Experiment.
-6. Once Start Experiment is pressed, the toolkit automatically constructs your blocks and trials based on how you defined them in the config file and starts running the first trial
-7. Take a look at the experiment table and ensure everything is set up properly. Note that the toolkit adds some useful columns to track progress and other metrics.
-8. Because it’s debug mode, our participant variables will not work properly yet. We’ll be able to set values for them later when we leave debug mode.
+3. Debug mode is useful to check functionality during development without having to type in complicated options. Click Start In Debug Mode.
+4. Once started, the toolkit automatically constructs your blocks and trials based on how you defined them in the config file and starts running the first trial.
+5. Take a look at the experiment table and ensure everything is set up properly. Note that the toolkit adds some useful columns to track progress and other metrics.
+6. Because it’s debug mode, our participant variables will not work properly yet. We’ll be able to set values for them later when we leave debug mode.
  
-The built-in experiment parts have almost no functionality. A trial is simply defined as pressing the return key. Press it a few times to see how the trials advance, and the values of the independent variables change. 
+The built-in experiment scripts have almost no functionality. A trial is simply defined as pressing the return key. Press it a few times to see how the trials advance, and the values of the independent variables change. [Make sure you have the Game window as focus for the key presses to register]
 
 It looks like everything is working properly. Lets move away from the built in experiment parts and define what happens in our experiments’ trial.
 
 # Define what happens in a trial
 
-Now that we have configured the design of our experiment and set up our experiment runner object, we have to define what occurs in a trial. We need to create a new custom script that inherits from the `Trial` Class. In our custom `Trial` script, we define behavior that occurs during each trial based on the values of the independent variables for that trial. Once we’ve defined the trial script we have to edit our custom `ExperimentRunner` script to tell it that we’re changing the trial from the built-in basic trial to the custom trial script.
+Now that we have configured the design of our experiment and set up our experiment runner object, we have to define what occurs in a trial. We need to create a new custom script that inherits from the `Trial` Class. In our custom `Trial` script, we define behavior that occurs during each trial based on the values of the independent variables for that trial. Once we’ve defined the trial script we have to edit our custom `ExperimentRunner` script to tell it that we’re changing the trial from the built-in basic trial to a custom trial script.
 1. Create a new C# script in the `TutorialExperiment` folder and name it `TutorialTrial`.
-2. Open the script in Visual Studio and delete the Update and Start methods.
+2. Open the script and delete the Update and Start methods.
 3. Like before, we don’t want our script to be a basic `MonoBehaviour`.
     1. We want our `TutorialTrial` class to inherit from `Trial`.
     2. Delete `MonoBehaviour`, replacing it with `Trial`. 
     3. You may need to import the proper namespace again.
         1. Using BML_ExperimentToolkit.Scripts.ExperimentParts;
  
-4. Notice how Visual Studio is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors (including Visual Studio) can solve this easily.
-    1. Click on the word `TutorialTrial`. Visual studio will show a little red lightbulb icon to the left in the margin. Click on the lightbulb and there should be an option similar to “Implement Missing Members”. Select it and some code should appear.
-5. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
+4. Notice how Visual Studio is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors can solve this easily through the right click menu or other context menus.
+    1. There should be an option similar to “Implement Missing Members”. Select it and some code should appear.
+    2. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
 
 ```csharp
 public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
 }
 ```
 
-6. The second part is the important part. This is the `MainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
+6. The second part is the important part. This is the `RunMainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
     1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
  
-7. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to yield return null at the end.
+7. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to `yield return null` at the end.
 
 ```csharp
 public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
 }
 
-protected override IEnumerator MainCoroutine() {
+protected override IEnumerator RunMainCoroutine() {
     Debug.Log(“Trial Running”);
     yield return null;
 }
@@ -177,24 +174,11 @@ protected override IEnumerator MainCoroutine() {
 
 8. Now each trial will simply output that text, and then immediately move on to the next trial.
 9. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
-    1. Open your `TutorialExperimentRunner` script.
-    2. The `ExperimentRunner `class has a method called `TrialType `which we can override to point it to our new custom Trial script.
-    3. Start typing the word “override”. After a few letters, Visual Studio will show you a popup with some suggestions. Use the arrow keys to scroll down to public override TrialType and hit return. Visual studio will automatically create this method for you.
-    4. We want it to point to our TutorialTrial script.
-    5. Edit the created method to read:
-        1. public override TrialType => typeof(TutorialTrial);
-    6. this means that when ExperimentRunner looks for its TrialType it will get the type of trial of your TutorialTrial. 
-    7. It should look like this
+    1. Click on the GameObject in your scene with the `ExperimentRunner `script attached.
+    2. In its inspector, expand the Script References section.
+    3. Drag the new TutorialTrial script file into the Trial section.
+    4. Now, when the ExperimentRunner looks for what kind of `Trial `to use, it will use your `TutorialTrial` rather than the built-in trial script. 
 
-```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
-
-public class TutorialExperimentRunner : ExperimentRunner
-{
-    public override Type TrialType => typeof(TutorialTrial);
-}
-```
- 
 5. Let’s run our experiment from the runner window again to see if it worked. The Trials should all finish one after another. Look in the console to see if it output the correct text. Make sure all the scripts are saved first!
 
 # Setting up the Stimuli
@@ -225,8 +209,6 @@ using BML_ExperimentToolkit.Scripts.ExperimentParts;
 
 public class TutorialExperimentRunner : ExperimentRunner
 {
-    public override Type TrialType => typeof(TutorialTrial);
-
     public GameObject Stimulus;
     public GameObject Model;
 
