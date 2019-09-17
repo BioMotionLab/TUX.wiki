@@ -11,7 +11,7 @@ Note: This tutorial, for simplicity, does not teach best coding practices. It is
 * Updated to v0.10.0b.
 
 # Requirements
-
+* Important: Unity 2019.1 or later required.
 * See Requirements section in main documentation for a more exhaustive list and tips on setting up unity.
 * This tutorial was written for BML Experiment Toolkit version 0.10.0. Since it is still under heavy development some names/process may be different in newer versions.
 * [Highly recommended] Using JetBrains Rider IDE (rather than visual studio)
