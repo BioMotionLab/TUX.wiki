@@ -152,8 +152,8 @@ Now that we have configured the design of our experiment and set up our experime
     3. You may need to import the proper namespace again.
         1. Using BML_ExperimentToolkit.Scripts.ExperimentParts;
  
-4. Notice how Visual Studio is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors can solve this easily through the right click menu or other context menus.
-    1. There should be an option similar to “Implement Missing Members”. Select it and some code should appear.
+4. Notice how the editor is giving an error underlining our class. This is because the Trial Class forces you to write some methods to make it work with the toolkit. Most editors can solve this easily through the right click menu or other context menus.
+    1. There should be an option similar to “Implement Missing Members”. Select it and some code should appear. You may have to do this multiple times.
     2. The first part of this is a constructor so that the toolkit can properly create trials when it needs to. This will never need to be changed unless for very advanced customization.
 
 ```csharp
@@ -161,10 +161,10 @@ public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data)
 }
 ```
 
-6. The second part is the important part. This is the `RunMainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
+5. The second part is the important part. This is the `RunMainCoroutine()` method of our trial in which we define the majority of code that occurs in the trial.
     1. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a section in the documentation explaining them. 
  
-7. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to `yield return null` at the end.
+6. Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to `yield return null` at the end.
 
 ```csharp
 public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
@@ -176,14 +176,14 @@ protected override IEnumerator RunMainCoroutine() {
 }
 ```
 
-8. Now each trial will simply output that text, and then immediately move on to the next trial.
-9. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
+7. Now each trial will simply output that text, and then immediately move on to the next trial.
+8. We have to tell the `ExperimentRunner `to use this custom trial rather than the built-in one.
     1. Click on the GameObject in your scene with the `ExperimentRunner `script attached.
     2. In its inspector, expand the Script References section.
     3. Drag the new TutorialTrial script file into the Trial section.
     4. Now, when the ExperimentRunner looks for what kind of `Trial `to use, it will use your `TutorialTrial` rather than the built-in trial script. 
 
-5. Let’s run our experiment from the runner window again to see if it worked. The Trials should all finish one after another. Look in the console to see if it output the correct text. Make sure all the scripts are saved first!
+9. Let’s run our experiment from the runner window again to see if it worked. The Trials should all finish one after another. Look in the console to see if it output the correct text. Make sure all the scripts are saved first!
 
 # Setting up the Stimuli
 
