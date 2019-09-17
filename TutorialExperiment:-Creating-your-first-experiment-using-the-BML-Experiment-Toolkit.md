@@ -319,6 +319,7 @@ First lets implement the functionality to keep waiting until the spacebar key is
 	 
 ```csharp
    protected override IEnumerator RunMainCoroutine() {
+        Debug.Log("Trial Running!");
         bool trialComplete = false;
         while (!trialComplete) {
             if (Input.GetKeyDown(KeyCode.Space)) {
@@ -342,6 +343,7 @@ First lets implement the functionality to keep waiting until the spacebar key is
  
 ```csharp
     protected override IEnumerator RunMainCoroutine() {
+        Debug.Log("Trial Running!");
         bool trialComplete = false;
         while (!trialComplete) {
             if (Input.GetKeyDown(KeyCode.Space)) {
