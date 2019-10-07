@@ -7,8 +7,12 @@ Some settings are required:
 2. Scripting Runtime Version .Net 4.x Equivalent
 3. Import the latest release of the toolkit [.unitypackage file].
 
+# Setting up an experiment
+
+From toolkit version 0.11.x onwards, there is a helper tool Accessible from the main toolkit menu "BML" that will create all required files and set up a basic experiment for you. Open the Script Helper Window, and click "Automatically set everything up for me!". The toolkit will add a new GameObject to your unity scene, all required scripts, and set up all the needed references. The created files will be in the root Assets folder.
+
 # Configuring your experimental design
-To set up your experimental design you need to define your variables. Create a new Config file from the create asset /BML Asset menu. It will appear in your project’s Assets folder. You can also access this menu by right-clicking on a folder in your project and navigate to Create/BML Assets.
+To set up your experimental design you need to define your variables. Select the Design file that was automatically created by the helper tool, create your own using the tool, or by right-clicking on a folder in your project and navigate to "Create > BML Assets". 
 
 ![VariableConfigurationFile Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/variableConfig.png)
 
@@ -76,7 +80,7 @@ This will create trials for every combination of values of each balanced variabl
 #### Looped:
 This will loop through the values such that there is an equal number of trials with each value. Lowest common multiple.
 
-Eample1: For a variable with 2 values, and another variable with 4 values, the following table will be created. In this case the lowest common multiple is 4 trials.
+Example1: For a variable with 2 values, and another variable with 4 values, the following table will be created. In this case the lowest common multiple is 4 trials.
 
 |Trial Number|LoopedVariable1|LoopedVariable2|
 |---|---|---|
@@ -157,8 +161,7 @@ These are the set of values that are allowed when Constrain Values is checked.
 
 
 # Adding Config file to ExperimentRunner
-
-When complete, drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
+If you used the helper to tool to automatically set everything up, the design file should already be referenced by the Experiment Runner Module. If you did it manually, you will need to drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
 
 The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
 
