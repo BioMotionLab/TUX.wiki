@@ -1,10 +1,10 @@
 # Overview
 
-[Home](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Home)
+    * [Home](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Home)
 
-[Requirements](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Requirements)
+    * [Requirements](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Requirements)
 
-[Toolkit Overview](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Toolkit-Overview)
+    * [Toolkit Overview](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Toolkit-Overview)
 
 # Using the Framework
 
