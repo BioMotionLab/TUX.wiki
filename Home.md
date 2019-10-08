@@ -1,9 +1,12 @@
-Welcome to the wiki!
+The BmlTX helps you design and run experiments in Unity quickly and iteratively without fussing over coding details. 
 
-The BML Experiment Toolkit helps you design and run experiments in Unity quickly and iteratively without fussing over coding details. You define your variables and experiment structure, and the toolkit will automatically create a table of trials to run. You can customize what happens before, during, and after a trial, block of trials, or the experiment itself, while not having to worry about the details of setting up and running your experiment. You configure an experimental design, write custom behavior and functionality, and then the toolkit will automatically construct your experiment, create and run all required trials, and output the results to a file.
+The toolkit includes tools to aid in both the design and the execution of experiments in Unity. The toolkit is designed to simplify the setup and reduce the required code needed to get experiments up and running quickly. The toolkit can automatically handle the difficult task creating trial tables, combinatorics randomization, blocking, etc. Such functionality removes one of the most difficult aspects of creating experiments. Additionally, using the included "Script Helper Tool", experiments work “out-of-the-box”, meaning that a runnable, simple experiment can be created with zero lines of code. Using more advanced scripting features, the toolkit can be customized indefinitely to provide custom functionality for complex experiments. 
+
+ The toolkit was also designed to facilitate creating experiments incrementally. Additional variables and manipulations can be added or removed without requiring any changes to an experiment’s code, allowing for fast changes to test out new functionality. 
+
 
 Links:
 
-[Getting started](https://github.com/BioMotionLab/ExperimentalFramework/wiki/Getting-Started)
+[Getting started](Getting-Started.md)
 
 [Latest Release](https://github.com/BioMotionLab/ExperimentalFramework/releases)
