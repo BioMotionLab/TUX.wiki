@@ -1,6 +1,13 @@
 The code defined in your custom `Trial` class is general for all trials, but the behavior changes based on the values of your variables. Therefore, you only need to code the behavior for trials in one place and set up each trial based on the values of your variables for that trial.
 
-To define the behavior that occurs during a trial, you need to create a script that inherits from the `Trial` type"
+
+## Automatically generating Trial Scripts
+
+To define the behavior that occurs during a trial, you need to create a script that inherits from the `Trial` type". The toolkit can automatically generate a `Trial` script for you using a template from the "Script Helper Tool" located in the main "BML" menu.
+
+## Manually creating a Trial Script
+You can also create this script manually:
+
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts
 
@@ -62,32 +69,35 @@ As a rule of thumb, it’s a good idea to follow the following structure:
 * Write data to your dependent variables.
 * Reset everything in preparation for next trial.
 
-For `Trial`s, after `PostMethod()` completes, the trial automatically updates the output .csv file with its variables’ values.
+For `Trial`s, after `PostMethod()` completes, the trial automatically updates the output .csv file with any values writen to its dependent variables.
 
 
-## Access variables within a `Trial`
+# Access variables within a `Trial`
 
 Accessing your variables within trials is easy. Their values are stored in a field of the `Trial` class called `Data`. This `Data` object will be updated and set to the correct values for each trial automatically by the toolkit.
 
 Let’s say you defined an integer-type independent variable named `MyFirstVariable` with values 1 and 2. To access it from a trial, write the following: 
+
 ```csharp
 int myFirstVariable = (int) data[“MyFirstVariable”]    
 ```
 
-This stores each trial’s value into a new int variable called `myFirstVariable` which can be manipulated normally like any other variable. You need the `(int)` at the start to remind C# that your variable is type `int`.
+This stores each trial’s value into a new int variable called `myFirstVariable` which can be manipulated normally like any other c# variable. You need the cast `(int)` at the start to remind C# that your variable is type `int`.
 Now you can modify things for each trial based on the value. 
 
 For example, you could move an object based on its value:
+
 ```csharp
 Vector3 positionToMoveTo = new Vector3(myFirstVariable, 0, 0);    
 someGameObject.transform.localPosition = postionToMoveTo;  
 ``` 
-Now, each trial will move `someGameObject` to the correct position for that trial.
+
+With this script, each trial will move `someGameObject` to the correct position for that trial based on the value of the variable in that trial.
 
 _Note: See the section on Accessing Unity Components and `MonoBehaviour`s from inside your custom `Experiment`/`Block`/`Trial` scripts for more information about customizing your trials._
 
 
-## Writing output measurements to dependent variables in a `Trial`
+# Writing output measurements to dependent variables in a `Trial`
 
 To write responses or results to your dependent variables, write the following:
 ```csharp

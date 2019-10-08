@@ -10,10 +10,7 @@ The trial structure is displayed to double-check correctness, and then you can b
 Steps to Creating an experiment:
 
 1. Create new project, configure it, and import the BML Experiment Toolkit
-2. Set up Unity Scene with required GameObjects etc.
-3. Create and set up a VariableConfiguration file
-4. Create a custom ExperimentRunner class and drag it on a GameObject.
-5. Create a custom Trial Class, override at minimum the MainCoroutine() method for custom behavior
-6. Reference the custom Trial class you created in the ExperimentRunner's inspector.
-7. [Optional] Define custom Block or Experiment Classes.
-8. Open the Runner window, press play in Unity, and run the experiment.
+2. Use the Script helper tool to create the required gameObjects and scripts to run an experiment.
+5. Edit the trial script to define custom behavior
+7. _Optional: Define edit custom Block or Experiment scripts._
+8. Press play in Unity, and run the experiment.

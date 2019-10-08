@@ -2,17 +2,19 @@
 
 Creating a new experiment is best done in a new project.
 
-Some settings are required:
+Some project settings are required:
 1. API compatibility level to .NET 4.0
 2. Scripting Runtime Version .Net 4.x Equivalent
 3. Import the latest release of the toolkit [.unitypackage file].
 
 # Setting up an experiment
 
-From toolkit version 0.11.x onwards, there is a helper tool Accessible from the main toolkit menu "BML" that will create all required files and set up a basic experiment for you. Open the Script Helper Window, and click "Automatically set everything up for me!". The toolkit will add a new GameObject to your unity scene, all required scripts, and set up all the needed references. The created files will be in the root Assets folder.
+From toolkit version 0.11.x onwards, there is a new helper tool that is accessible from the main "BML" menu that will automatically create all required files and set up a basic experiment for you. Open the Script Helper Window, and click "Automatically set everything up for me!". The toolkit will then add a new GameObject to your unity scene, generate the skeletons of all required scripts, and set up all the needed references. The created files will be in the root "Assets" folder of your unity project.
 
 # Configuring your experimental design
-To set up your experimental design you need to define your variables. Select the Design file that was automatically created by the helper tool, create your own using the tool, or by right-clicking on a folder in your project and navigate to "Create > BML Assets". 
+If you used the helper tool to automatically create all files, the Design File should be created for you. Or, you can create your own using the tool or by right-clicking on a folder in your project and navigate to "Create > BML Assets > New Design File". 
+
+Select the Design file to open its inspector window. It should look something like (Figure 2).
 
 ![VariableConfigurationFile Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/variableConfig.png)
 
@@ -22,15 +24,15 @@ Figure 2: A screenshot of the variable creation inspector.
 At the top of this inspector you can adjust randomization and repetition settings.
 
 ### Randomization Mode
-* None: No Randomization
-* Randomize but same order in each block: Trial order is randomized but is consistent across blocks.
-* Randomize all: Trial order is completely randomized across blocks
+* **None:** No Randomization
+* **Randomize but same order in each block:** Trial order is randomized but is consistent across blocks.
+* **Randomize all:** Trial order is completely randomized across blocks
 
 ### Repeat Trials in block
-Each trial is repeated multiple times within each block
+Each trial is repeated multiple times within each block.
 
 ### Repeat All Blocks
-Runs through blocks multiple times.
+Runs through all blocks multiple times.
 
 # Configuring Variables
 To add a variable, select your desired data type (int, string, etc.), type of variable (independent, dependent, participant), and then click on Create Variable. You should see your variable added to the list below. Configure your variable by naming it, adding values, selecting whether the variable will be used to create blocks of trials, etc. 
@@ -45,7 +47,7 @@ Once created, you cannot modify this variable’s datatype. This lets Unity know
 * Int
 * Float
 * String
-* GameObject
+* GameObject prefabs
 * Vector3
 Although a bit difficult, you can add support for your own types if desired.
 
@@ -161,10 +163,10 @@ These are the set of values that are allowed when Constrain Values is checked.
 
 
 # Adding Config file to ExperimentRunner
-If you used the helper to tool to automatically set everything up, the design file should already be referenced by the Experiment Runner Module. If you did it manually, you will need to drag your config file into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
+If you used the helper to tool to automatically set everything up, the design file should already be referenced by the Experiment Runner Module. If you did it manually, you will need to drag your Design File into the inspector of your custom ExperimentRunner GameObject (described below), and it will run.
 
 The power of the configuration files is that you can run the same experiment with multiple saved configurations. For example, you can select different values for your experiment in different config files and drag your desired configuration into the experiment object prior to running participants. This also allows you to iteratively design your experiments while saving previous configurations. 
 
 # Advanced Options
 
-There are several advanced options available for further customization. Please see the section on Advanced for more information
+There are several advanced options available for further customization. Please see the "Advanced" page of this wiki for more information
