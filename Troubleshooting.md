@@ -13,7 +13,7 @@
     * Make sure your project settings are set up for API Compatibility Level is set to .Net 4.x. (Edit > Project Settings > Player > Other Settings)
 
 * I'm getting argument exceptions about columns missing
-    * Make sure you've spelled your variables and your access correctly. These errors are usually due to mismatch between the spelling of a variable in your Variable Config file and your custom Trial script. For example if you spelled your variable "Color" **[no u]** but accessed it using `Data["Colour"]` **[with a u]**, you will get an `ArgumentException` error.
+    * Make sure you've spelled your variables and your access correctly. These errors are usually due to mismatch between the spelling of a variable in your Variable Config file and your custom Trial script. For example if you spelled your variable "Color" **(no u)** but accessed it using `Data["Colour"]` **(with a u)**, you will get an `ArgumentException` error.
 
 * How can I access the current trial or block index, or the total number of trials?
     * The toolkit is designed specifically so that you don't have to ever worry about this. 

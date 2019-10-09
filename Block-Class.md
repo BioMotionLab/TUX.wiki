@@ -64,4 +64,4 @@ someGameObject.transform.localPosition = postionToMoveTo;
 
 Now, each block will move `someGameObject` to the correct position for that block.
 
-Note: See the section on Accessing Unity Components and MonoBehaviours from inside your custom experiment/block/trial scripts For more information on how to customize your Blocks.
+Note: See the section on [Accessing Unity Components and MonoBehaviours from inside your custom experiment/block/trial scripts](Accessing-GameObjects-and-Scripts-in-your-Scene) For more information on how to customize your Blocks.

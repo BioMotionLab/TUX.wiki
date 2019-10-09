@@ -9,7 +9,7 @@ The finished project from this tutorial can be found in the toolkit's Samples fo
 _Note: This tutorial, for simplicity, does not teach best coding practices. It is designed to show the basic functionality of the experiment framework, and in some instances purposely uses poor coding practices to increase clarity._
 
 * [Part 1]
-* [Part 2](TutorialExperiment_Part2.md) 
+* [Part 2](TutorialExperiment_Part2) 
 
 # Updates
 
@@ -18,12 +18,12 @@ _Note: This tutorial, for simplicity, does not teach best coding practices. It i
 
 # Requirements
 * **Important:** Unity 2019.1 or later required.
-* See [Requirements section](Requirements.md) in main documentation for a more exhaustive list and tips on setting up unity.
+* See [Requirements section](Requirements) in main documentation for a more exhaustive list and tips on setting up unity.
 * This tutorial was written for BML Experiment Toolkit version 0.11.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
 * **Highly recommended:** Using [JetBrains Rider IDE](https://www.jetbrains.com/rider/?fromMenu), which is free for academic use (rather than Visual Studio)
 
 # Solving Problems You May Encounter
-1. Check the [Troubleshooting](Troubleshooting.md) page of the wiki.
+1. Check the [Troubleshooting](Troubleshooting) page of the wiki.
 2. Check syntax and spelling. Many errors are due to this.
 3. Compare your code to the completed Tutorial Project located in the documentation folder of the repository.
 4. If you think you've uncovered a bug or mistake, open a new issue on the [Issues page](https://github.com/BioMotionLab/ExperimentalFramework/issues) so we can try to fix it.
@@ -70,7 +70,7 @@ The Script Helper Tool also created and linked a Design File to this `GameObject
 The design file provides a simple interface that access a powerful behind-the-scenes system for setting up your experimental design without having to write any code. 
 
 1. Click once on the created design file in the Assets folder to look at its inspector. 
-2. You'll see several options. For more detail on what these settings do please see the main [documentation](Home.md). 
+2. You'll see several options. For more detail on what these settings do please see the main [documentation](Home). 
 
 ## Variables
 
@@ -162,4 +162,4 @@ It looks like everything is working properly. Although the auto-generated script
 
 In the next part of the tutorial we'll learn how to extend our auto-generated scripts by defining some custom behaviour in our experiment.
 
-[Next Section](TutorialExperiment_Part2.md)
+[Next Section](TutorialExperiment_Part2)

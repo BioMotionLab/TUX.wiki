@@ -1,7 +1,7 @@
 
 # Tutorial Experiment Part 2
 
-* [Part 1](TutorialExperiment.md)
+* [Part 1](TutorialExperiment)
 * [Part 2] 
 
 In the previous section we learned how to get a project set up for an experiment, create the basic experiment components, define variables, and run an experiment. But our experiment doesn't DO anything yet. In this section we'll define some custom behaviour for our experiment.
@@ -54,7 +54,7 @@ public class ___TrialClassName___ : Trial {
 }
 ```
 
-The `RunMainCoroutine()` part is the important part. This is the main execution code of our trial where we will define what happens in our trials. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a [section in the documentation](Coroutines-and-IEnumerators.md) explaining them. 
+The `RunMainCoroutine()` part is the important part. This is the main execution code of our trial where we will define what happens in our trials. This method is a Coroutine, which means it needs to have at minimum one yield return statement. If you don’t know about coroutines, there is a [section in the documentation](Coroutines-and-IEnumerators) explaining them. 
  
 Let’s start simple and just have it print something to the console. inside the `MainCoroutine()` method type the following code. Remember to `yield return null` at the end.
 
@@ -364,8 +364,8 @@ public class TutorialBlock : Block
 
 # Moving forward
 
-This tutorial got you started making a functional experiment. You learned how to set up a basic experiment, customize trial and block behavior, and output to a file. Check out the [main documentation](Home.md) to learn more about using the more advanced features of the Toolkit.
+This tutorial got you started making a functional experiment. You learned how to set up a basic experiment, customize trial and block behavior, and output to a file. Check out the [main documentation](Home) to learn more about using the more advanced features of the Toolkit.
 
 
-* [Part 1](TutorialExperiment.md)
+* [Part 1](TutorialExperiment)
 * [Part 2] 

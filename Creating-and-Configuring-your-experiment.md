@@ -5,7 +5,7 @@ Creating a new experiment is best done in a new project.
 Some project settings are required:
 1. API compatibility level to .NET 4.0
 2. Scripting Runtime Version .Net 4.x Equivalent
-3. Import the latest release of the toolkit [.unitypackage file].
+3. Import the latest release of the toolkit .unitypackage file.
 
 # Setting up an experiment
 
@@ -169,4 +169,4 @@ The power of the configuration files is that you can run the same experiment wit
 
 # Advanced Options
 
-There are several advanced options available for further customization. Please see the "Advanced" page of this wiki for more information
+There are several advanced options available for further customization. Please see the [Advanced page](Advanced-options) of this wiki for more information
