@@ -81,25 +81,30 @@ Let’s run our experiment from the runner window again to see if it worked. Che
 # Setting up the Stimuli
 
 Now that we have our trial structure set up, we need to create some objects to use as stimuli.
-1. Let’s first position our main Camera to 0,0,0, and have it pointing along the Z axis. 
-    1. Click the Main Camera in the scene and reset its transform component.
-2. Let’s create the object that will be the model to which participants are trying to match.
-    1. Create a Capsule `GameObject`, Name it ModelObject
-    2. We want the model to be off to the side. 
-        1. Set its X position to 2
-3. Let’s create the stimulus object
-    1. Create a 2nd Capsule `GameObject`, Name it SimulusObject
-4. Now we need a materials to change the stimulus color. 
-    1. To create material Right-click on folder > Create > Material
-    2. Create a 3 materials in the experiment folder, call them RedMaterial, BlueMaterial, GreenMaterial
-    3. For each material, in its inspector, click the little color next to the albedo, and change it to red/blue/green.
+
+Let’s first position our main Camera to 0,0,0, and have it pointing along the Z axis. 
+1. Click the Main Camera in the scene and reset its transform component.
+
+Let’s create the object that will be the model to which participants are trying to match.
+1. Create a Capsule `GameObject`, name it ModelObject
+2. We want the model to be off to the side. 
+3. Set its X position to 2
+
+Let’s create the stimulus object
+1. Create a 2nd Capsule `GameObject`, name it SimulusObject
+
+Now we need a materials to change the stimulus color. 
+
+1. To create material Right-click on folder > Create > Material
+2. Create a 3 materials in the experiment folder, call them RedMaterial, BlueMaterial, GreenMaterial
+3. For each material, in its inspector, click the little color next to the albedo, and change it to red/blue/green.
 
 # Referencing GameObjects in your experiment
 
 Now that we’ve set up the objects and materials for our stimuli, we need to be able to reference them in our scripts. We use our experiment runner as our main window to our scene.
 1. Open the `TutorialExperimentRunner `script.
-    1. Create public fields for the two capsules and the 3 materials.
-    2. It should look like this:
+2. Create public fields for the two capsules and the 3 materials.
+3. It should look like this:
 
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -115,30 +120,32 @@ public class TutorialExperimentRunner : ExperimentRunner
 }
 ```
 
-2. In the scene, click on the experiment object,
-    1. In the inspector you should see fields now. 
-    2. Drag the appropriate items into the fields
-    3. It should look like this:
 
-![Inspector for experiment object ](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image019.png)
+Next, we have to populate these fields in the inspector.
 
-3. Now we need to reference these in our trial script. We could put this code inside our main coroutine method,  but this makes more sense in a setup method since it doesn’t happen during the trial, but rather before each trial.
-    1. Open the `TutorialTrial` script.
-    2. We want to override the `PreMethod `method, which is not a coroutine and is used for setting up a trial. It gets automatically called at the start of each trial.
+1. In the scene, click on the experiment object,
+2. In the inspector you should see fields now. 
+3. Drag the appropriate gameObjects into the fields
+4. It should look like this:
 
-```csharp
-protected override void PreMethod() {}
-```
+![Inspector for experiment object](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image019.png)
 
-    3. Now we need a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
-    4. Let’s create a field in `TutorialTrial` to store a reference to it.
-    5. The base `Trial` class already has a reference to it named `Runner`, but it’s not stored as our custom runner but a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
-    6. We do the cast in the `PreMethod`. See the code below (some previous code not shown). 
+
+Now we need to reference these objects within our trial script. We could put this code inside our main coroutine method,  but this makes more sense in a setup method since it does not happen during the trial, but rather before each trial.
+
+1. Open the `TutorialTrialScript.cs` script.
+2. We want to extend the script by override the `PreMethod()` method, which is a function that the toolkit will call automatically. This `PreMethod()` is used for setting up a trial. It gets automatically called at the start of each trial.
+
+Now our trial script needs a reference to our custom `TutorialExperimentRunner` and the objects we defined in it.
+
+1. Let’s create a field in `TutorialTrialScript` to store a reference to it.
+2. The base class `Trial` already contains a built-in reference to it named `Runner`, but it’s not stored as our custom `TutorialExperimentRunner` but rather a generic `ExperimentRunner`. We need to cast it to our custom class `TutorialExperimentRunner`.
+6. Add this cast into the body of the `PreMethod()`. See the code below (some previous code not shown). 
  
 ```csharp
-public class TutorialTrial : Trial
+public class TutorialTrialScript : Trial
 {
-    public TutorialTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {
+    public TutorialTrialScript(ExperimentRunner runner, DataRow data) : base(runner, data) {
     }
 
     TutorialExperimentRunner tutorialRunner;
@@ -149,112 +156,111 @@ public class TutorialTrial : Trial
 }
 ```
 
-4. Now we can reference our scene’s objects to set them up. But how do we know what size, distance, and color to use? Our Trial object has a Data object that stores the values for each trial. We access our variables stored in this Data object to set up each trial properly. However, remember we defined distance as a block variable. We’ll set that up with our blocks later.
-5. Let’s set the color first.
-    1. We want to access the value for our Color variable for each trial:
+Now we can reference our scene’s objects to set them up. But how do we know what size, distance, and color to use? Our base class `Trial` also contains a field called `Data` that stores the values for each trial. We access our variables stored in this Data object to set up each trial. However, recall that we defined distance as a block variable. We’ll set that up later on using Blocks.
+
+## Reading values from `Data`
+
+We want to access the value for our Color variable for each trial:
 
 ```csharp
 string colorString = (string)Data[“Color”];
 ```
  
-6. note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
-7. Now we want a switch statement to set the stimulus’ material to the correct color. See the code below:
-8. Save and run the experiment. You should see it quickly run through the trials and the cylinder flashes different colors.
-9. Now let’s adjust the size in the `PreMethod `as well
-10. Your code should look something like this:
+Note the cast to a string. This is necessary to remind C# that your `Color` variable in the config file is actually a string.
+
+Now we want to set up a switch-statement to set the stimulus’ material to the correct color. we also want code to read and update the stimulus based the size variable. Your code should look something like this:
 
 ```csharp
-    protected override void PreMethod() {
-        tutorialRunner = (TutorialExperimentRunner)Runner;
+protected override void PreMethod() {
+    tutorialRunner = (TutorialExperimentRunner)Runner;
 
-        //Get this trial's value for the Color variable
-        string colorString = (string) Data["Color"];
+    //Get this trial's value for the Color variable
+    string colorString = (string) Data["Color"];
 
-        //Set the material of the stimulus to the color
-        MeshRenderer stimulusMesh = tutorialRunner.Stimulus.GetComponent<MeshRenderer>();
-        switch (colorString) {
-            case "Red":
-                stimulusMesh.material = tutorialRunner.Red;
-                break;
-            case "Blue":
-                stimulusMesh.material = tutorialRunner.Blue;
-                break;
-            case "Green":
-                stimulusMesh.material = tutorialRunner.Green;
-                break;
-            default:
-                throw new ArgumentOutOfRangeException($"No material defined for {colorString}");
-        }
-
-        //Get this trial's value for the Size variable
-        float size = (float) Data["Size"];
-
-        //Set the size of Model 
-        Transform modelTransform = tutorialRunner.Model.transform;
-        modelTransform.localScale = new Vector3(size, size, size);
-
+    //Set the material of the stimulus to the color
+    MeshRenderer stimulusMesh = tutorialRunner.Stimulus.GetComponent<MeshRenderer>();
+    switch (colorString) {
+        case "Red":
+            stimulusMesh.material = tutorialRunner.Red;
+            break;
+        case "Blue":
+            stimulusMesh.material = tutorialRunner.Blue;
+            break;
+        case "Green":
+            stimulusMesh.material = tutorialRunner.Green;
+            break;
+        default:
+            throw new ArgumentOutOfRangeException($"No material defined for {colorString}");
     }
+
+    //Get this trial's value for the Size variable
+    float size = (float) Data["Size"];
+
+    //Set the size of Model 
+    Transform modelTransform = tutorialRunner.Model.transform;
+    modelTransform.localScale = new Vector3(size, size, size);
+
+}
 ```
 
-8. Test it again, and you should see the size change as it races through the trials.
+Save and run the experiment. You should the cylinder change colors and sizes as it goes through the trials.
 
 
 # Participant input
 
-Now that we are properly setting up our trials, we need to allow the participants to resize the stimulus to try to match it to the model. Lets allow participants to resize the stimulus using the `w` and `s` keys on the keyboard. This will occur during the `RunMainCoroutine` Method. We want our script to wait until the trial is done, and listen for those particular key presses, adjusting the stimulus’ size accordingly. We’ll end our trial using the spacebar.
+Now that our trials are being set up with the `PreMethod()`, we need let the participants resize the stimulus to match it to the model. Since this will occur during the main execution of the trial, we'll code this in the `RunMainCoroutine()` method. We also want our script to keep checking and waiting until the participant ends the trial using the return key. This functionaly should be automatically included in your script if you used the Script Helper Tool. It should look something like this:
 
-First lets implement the functionality to keep waiting until the spacebar key is pressed.
-1. Create a bool value called `trialComplete `and set it to false;
-2. We want to use a while loop that continues as long as the trial is not complete.
-    1. Remember to yield return inside the while loop so it waits to check each frame rather than hanging the program in an infinite loop.
-    2. Tip: If you ever get stuck in an infinite loop, press Control-Alt-Delete, open the task manager and close the Unity Editor program.
-3. Lets check if the spacebar key is pressed, and if so, set `trialComplete` to true. This will exit the while loop and finish the coroutine, which allows the program to continue.
-	 
 ```csharp
-   protected override IEnumerator RunMainCoroutine() {
-        Debug.Log("Trial Running!");
-        bool trialComplete = false;
-        while (!trialComplete) {
-            if (Input.GetKeyDown(KeyCode.Space)) {
-                trialComplete = true;
-            }
+protected override IEnumerator RunMainCoroutine() {
 
-            //Remember to yield return!
-            yield return null;
+    Debug.Log("Trial Running! Press Return key to end trial");
+
+    bool waitingForParticipantResponse = true;
+    while (waitingForParticipantResponse) {
+        if (Input.GetKeyDown(KeyCode.Return)) {
+            waitingForParticipantResponse = false;
         }
+
+        
+        yield return null; // This is very important to avoid infinite loops!
     }
+}
 ```
 
-4. Test out that it works. Unity only detects key presses when the “Game window” is the focus in the editor. So make sure to click on the game window if it’s not picking up your spacebar presses.
-5. Let’s listen to the `w`and `s` keys and increase/decrease the size of the stimulus accordingly
-    1. Add if statements for the keys. In this instance we want `GetKey` instead of `GetKeyDown` to check if the participant held the key down.
-    2. Adjust size of stimulus via its `transform.localScale`.
-        1. We’ll create a value to change the speed of resizing so we can adjust it later
-        2. We resize it depending on how much time has passed since last frame. This will keep the speed consistent on slower computers.
-        3. We’ll make add the size if W is pressed and reduce the size if S is pressed.
-        4. Your code should look like this:
+**IMPORTANT:** Always remember to `yield return null` inside while loops in coroutines so the program can continue to the next frame rather than hanging it in an infinite loop. Tip: If you ever get stuck in an infinite loop, press Control-Alt-Delete, open the task manager and close the Unity Editor  program.
+
+Test out that it works. Unity only detects key presses when the "Game" window is focused in the editor. So make sure to click on the game window if it’s not picking up your key presses.
+
+
+Next, we'll set up keys to scale the stimulus up or down. Let’s use `w`and `s` keys.
+
+1. Add if statements for the keys. In this instance we want `GetKey` instead of `GetKeyDown` to check f the participant held the key down.
+2. Adjust size of stimulus via its `transform.localScale`.
+3. We’ll create variable for adjusting the speed that it gets resizing so we can adjust it later.
+4. We resize it depending on how much time has passed since last frame. This will keep the speed consistent.
+5. Your code should look something like this:
  
 ```csharp
     protected override IEnumerator RunMainCoroutine() {
         Debug.Log("Trial Running!");
-        bool trialComplete = false;
-        while (!trialComplete) {
-            if (Input.GetKeyDown(KeyCode.Space)) {
-                trialComplete = true;
+        bool waitingForParticipantResponse = true;
+        while (waitingForParticipantResponse) {
+            if (Input.GetKeyDown(KeyCode.Return)) {
+                waitingForParticipantResponse = false;
             }
 
-            //Define moveSpeed (this should probably be at top of file)
-            float moveSpeed = 1;
+            //Define moveSpeed (this should probably be at top of file somewhere)
+            float resizeSpeed = 1;
 
-            //Store the stimulus' transform so we reduce typing (could also be at top)
+            //Store the stimulus' transform so we reduce typing (this should probably be in PreMethod)
             Transform stimulusTransform = tutorialRunner.Stimulus.transform;
 
-            //calculate how much to change based on time since last frame and moveSpeed
+            //calculate how much to change size based on time since last frame and resizeSpeed
             float sizeChange = Time.deltaTime * moveSpeed;
             Vector3 changeVector = new Vector3(sizeChange, sizeChange, sizeChange);
 
             //find the new value for the localScale of the stimulus.
-            //Add if W key, subtract if S key
+            //Add on W key, subtract on S key
             Vector3 newScale = stimulusTransform.localScale;
             if (Input.GetKey(KeyCode.W)) {
                 newScale += changeVector;
@@ -271,17 +277,18 @@ First lets implement the functionality to keep waiting until the spacebar key is
     }
 ```
 
-6. Test it out. We now have a pretty functional experiment. We can try to match the size of the colored stimulus to the model using the `W` and `S` keys, And when closely matched, we can hit space to move to the next trial. 
-Although our trial’s are set up well, we still need to output the participant’s matched size.
+Test it out. We now have a pretty functional experiment. We can try to match the size of the colored stimulus to the model using the W and S keys, And when closely matched, we can hit the Return key to move to the next trial. 
+
+Although our trials are set up well, we still need to output the participant’s response.
 
 
 # Outputting Data
 
-Outputting data is similar to reading the values. Recall that we created a variable called SelectedSize. We want to output our value into that variable. We do that after the trial is complete, and since writing won’t span more than one frame we will override the `PostMethod()` which gets automatically called at the end of each trial.
-1. Override `PostMethod`
-2. We need to get and store the size the participant selected.
-    1. We can get the stiumulus’ local scale, and read its x value (since y and z will be identical)
-3. We write that back to our Data Object:
+Outputting data is similar to reading the values. Recall that we created a variable called SelectedSize. We want to output the final size that the participant selected into that variable. We do that after the trial is complete, using the `PostMethod()` which gets automatically called at the end of each trial.
+
+We need to get and store the size the participant selected.
+1. We can get the stiumulus’ local scale, and read its x value (since y and z will be identical)
+2. We write value into the variable stored in our `Data` Object:
 
 ```csharp
 protected override void PostMethod() {
@@ -290,52 +297,37 @@ protected override void PostMethod() {
 }
 ```
 
-4. Run the experiment, and make sure it gets updated in the runner window’s table;
+As long as we update the variable in the Data object, the toolkit will automatically update the trial table, and add a row to our output file after each trial is complete with all values updated.
+
+Run the experiment, and look at the Runner Window to double check that the variable is being updated after each trial;
 
 ![outputted data](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image032.png)
 
-5. When debug mode is checked, the output is saved in a debug file located in your assets folder:
-    1. Assets > BML_Debug > debug.csv.
-    2. Open it up and take a look to make sure the output is right.
-6. When debug mode is un-checked you can enter in values for the participant variables and save the file to disk for data analysis. Try it out!
 
+When using debug mode, the output is saved in a debug file located in your assets folder:
+1. Assets > BML_Debug > debug.csv.
+2. Open it up and take a look to make sure the output is right.
+
+When debug mode is not used you can enter in values for the participant variables and save the file to disk for data analysis. Try it out!
+
+We now have a functional experiment. But we haven't yet handled our Distance independent variable, which we flagged as a "block" variable. Let's set that up now.
 
 # Defining Blocks
 
-Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrial` class. We create a script that inherits from `Block`. And we can overwrite all the same methods (except for the main coroutine – that’s the trial running).
-1. Create a new script, and name it `TutorialBlock`.
-2. Open the script.
-    1. Delete the start and update methods, and make it inherit from `Block` rather than `MonoBehaviour`.
-    2. Remember to use the appropriate namespace.
-    3. Fix the error by “implementing missing members”. The constructor will be automatically added.
-3. We need to let our experiment runner know that it should use our custom Block rather than the generic one. 
-    1. Drag your `TutorialBlock `script into the script references section of your `ExperimentRunner`'s inspector like we did for the `TutorialTrial` script
+Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrialScript`. We can modify our `TutorialBlockScript` that inherits from the base `Block` class. We can use a similar procedure to overwrite methods to add functionality.
 
-```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
-
-public class TutorialExperimentRunner : ExperimentRunner
-{
-    public GameObject Stimulus;
-    public GameObject Model;
-
-    public Material Red;
-    public Material Blue;
-    public Material Green;
-}
-```
-
-4. Go back to `TutorialBlock `script
-5. Override the custom block’s `PreMethod()` to set up the block
-    1. We want to read the Distance variable from the `Data` object. 
+1. Open `TutorialBlockScript.cs`.
+2. As before, override the `PreMethod()` to add code that runs at the start of each block of trials.
+3. We want to read the Distance variable from the `Data` object just like we did in a trial. 
 
 ```csharp
 float distance = (float) Data["Distance"];
 ```
 
-6. Note: A `Block`’s `Data` object only has access to block variables, not variables important only to trials. However, a `Trial` has access to both block and trial variables.
-7. We want to move the stimulus to the different distances
-    1. We have to first get access to our custom experiment runner as before.
+_Note: A `Block`’s `Data` object only has access to block variables, not other variables However, a `Trial` has access to both block and trial variables._
+
+1. We want to move the stimulus to the different distances at the start of each block.
+2. We have to first get access to our TutorialExperimentRunner as before.
  
 ```csharp
 using BML_ExperimentToolkit.Scripts.ExperimentParts;
@@ -372,4 +364,8 @@ public class TutorialBlock : Block
 
 # Moving forward
 
-This tutorial got you started making a functional experiment. You learned how to set up a basic experiment, customize trial and block behavior, and output to a file. Check out the main documentation to learn more about using the more advanced features of the Toolkit.
+This tutorial got you started making a functional experiment. You learned how to set up a basic experiment, customize trial and block behavior, and output to a file. Check out the [main documentation](Home.md) to learn more about using the more advanced features of the Toolkit.
+
+
+* [Part 1](TutorialExperiment.md)
+* [Part 2] 

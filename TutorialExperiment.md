@@ -18,9 +18,9 @@ _Note: This tutorial, for simplicity, does not teach best coding practices. It i
 
 # Requirements
 * **Important:** Unity 2019.1 or later required.
-* See Requirements section in main documentation for a more exhaustive list and tips on setting up unity.
+* See [Requirements section](Requirements.md) in main documentation for a more exhaustive list and tips on setting up unity.
 * This tutorial was written for BML Experiment Toolkit version 0.11.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
-* **Highly recommended:** Using JetBrains Rider IDE, which is free for academic use (rather than Visual Studio)
+* **Highly recommended:** Using [JetBrains Rider IDE](https://www.jetbrains.com/rider/?fromMenu), which is free for academic use (rather than Visual Studio)
 
 # Solving Problems You May Encounter
 1. Check the [Troubleshooting](Troubleshooting.md) page of the wiki.
@@ -40,18 +40,15 @@ Set up a new experiment for the project:
     2. Click Import all.
 
 # Set up the Unity Scene
-1. Create a folder for your experiment files:
-    1.	In the project navigator window, right click your assets folder, and select Create > Folder
-         1. Name it TutorialExperiment
-2. Create a new Unity Scene inside the folder and name it TutorialExperiment
+2. Create a new Unity Scene and name it TutorialExperiment
 3. Open the "Script Helper Tool" from the "BML" menu.
 4. Name your Experiment "Tutorial"
 4. Click "Automatically set everything up for me". The toolkit will create a bunch of files in your Assets folder and an empty GameObject in your unity scene with an ExperimentRunner script attached to it. This object is the main window of communication between the toolkit and your unity scene.
 
 # Looking at the `ExperimentRunner` script for your experiment
-1. Double click on the created TutorialExperimentRunner c# file that was created in your Assets folder.
+1. Double click on the created `TutorialExperimentRunner.cs` C# file that was created in your Assets folder.
 2. The file will load and you can see that it should already be populated with some code for the most basic experiment.
-3. The script is a class called `TutorialExperimentRunner`, and it automatically inherits from `ExperimentRunner` class.
+3. The script is a class called `TutorialExperimentRunner`, and it inherits from `ExperimentRunner` class.
    
 Your file should look like this (there might also be some comments in it):
 
@@ -64,18 +61,20 @@ public class TutorialExperimentRunner : ExperimentRunner
 }
 ```
 
-4. Click on the TutorialExperimentRunner `GameObject` that was created in the unity scene. Notice  the TutorialExperimentRunner script was automatically attached to it. The Helper tool automatically created and liked a Design File to it called "TutorialDesignFile". This is the file used to set up our experimental design. Double click it now.
+4. Click on the TutorialExperimentRunner `GameObject` that was created in the unity scene. Notice the TutorialExperimentRunner script was automatically attached to it. 
 
 # Configuring the experimental design
 
-The toolkit comes with a powerful system for setting up your experimental design through the inspector of the Design File.
+The Script Helper Tool also created and linked a Design File to this `GameObject` and called it `TutorialDesignFile.asset`. This is the file used to set up our experimental design.
+
+The design file provides a simple interface that access a powerful behind-the-scenes system for setting up your experimental design without having to write any code. 
 
 1. Click once on the created design file in the Assets folder to look at its inspector. 
 2. You'll see several options. For more detail on what these settings do please see the main [documentation](Home.md). 
 
 ## Variables
 
-1. Notice how there are sections for different types of variables. Briefly:
+1. Notice that there are sections for different types of variables. Briefly:
     1. **Independent variables:** any manipulated variables that change between trials or blocks in your experiment (e.g. which stimuli, presentation time, distance from participant etc.)
     2. **Dependent variables:** outputs or measurements from your experiment (i.e. response time, selection etc.)
     3. **Participant variables:** Collected at the start of the session from each participant (e.g. gender, ID, etc.)
@@ -91,40 +90,41 @@ We want to vary the color of our stimulus in each trial. So let’s define an in
 
 1. In the Design file’s inspector, in the Variable Creation section, under type to create, choose “String” to make a text-based variable.
 2. Select Independent.
-3. Click Create Variable
+3. Click Create Variable.
 4. You should see a new variable appear in the Independent Variables section.
-5. We want to vary color every trial, so keep Block unchecked.
-6. We want an the trials to be created for every possible color, so choose Balanced for the mixing type.
-7. Define values for our variable. Click the plus button to add a values
-    1. Add values Red, Blue, Green.
-8. You should see something like this:
+5. Name it "Color"
+6. We want to vary color every trial, so keep Block unchecked.
+7. We want an the trials to be created for every possible color, so choose Balanced for the mixing type.
+8. Define values for our variable. Click the plus button to add values.
+    1. Add values: Red, Blue, Green.
+9. You should see something like this:
  
 ![Image of color variable](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image005.png)
 
 
 #### Distance
 
-Next, Let’s create our Distance variable. In this case we want to all the trials at one distance to be together, and then all the trials at another distance to be together. So in this case we want to distance to be a blocked variable.
+Next, Let’s create our Distance variable. In this case we want all the trials at a given distance to be grouped together, so we want to flag it as a "block" variable.
 
 1. Create a float independent variable.
-2. Name it Distance
-3. Check block
-4. Choose balanced
-5. Add values 1,2,3
+2. Name it "Distance".
+3. Make sure "block" is checked.
+4. Choose "balanced" mixing mode.
+5. Add values: 1, 2, 3.
 
 #### Size
 
 Next, Let’s create our size variable. 
 
 1. Create a float independent variable
-2. Name it Size
-3. Uncheck Block
-4. Choose balanced
+2. Name it "Size".
+3. Make sure "block" is unchecked.
+4. Choose "balanced" mixing mode.
 5. Add values 1, 1.5, 2.
 
 ### Participant Variables
 
-We want to record each participant's gender and age. 
+We also want to record each participant's gender and age at the start of each experimental session.
 
 Create a string participant variable named Gender
 1. Check Constrain values. This ensures that the value is restricted to a set of values that we define.
