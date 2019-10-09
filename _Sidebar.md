@@ -2,7 +2,7 @@
 * [Requirements](Requirements)
 * [Toolkit Overview](Toolkit-Overview)
 
-### Using the Framework
+#### Using the Framework
 * [Getting Started / Tutorials](Getting-Started)
 * [Creating an Experiment](Creating-and-Configuring-your-experiment)
 
@@ -17,10 +17,10 @@
 * [Block Class](Block-Class)
 * [Experiment Class](Experiment-Class)
 
-### Help
+#### Help
 * [Troubleshooting](Troubleshooting)
  
-### Advanced
+#### Advanced
 * [Advanced Options](Advanced-options)
 * [Logging](Logging)
 * [Building as .exe](Building-projects)
