@@ -1,30 +1,29 @@
 ### Overview
-* [Home](Home.md)
-* [Requirements](Requirements.md)
-* [Toolkit Overview](Toolkit-Overview.md)
+* [Home](Home)
+* [Requirements](Requirements)
+* [Toolkit Overview](Toolkit-Overview)
 
 ### Using the Framework
 * [Getting Started / Tutorials](Getting-Started)
-* [Creating an Experiment](Creating-and-Configuring-your-experiment.md)
-* 
+* [Creating an Experiment](Creating-and-Configuring-your-experiment)
 
 #### Design Module
-* [About Coroutines and IEnumerators](Coroutines-and-IEnumerators.md)
-* [Accessing GameObjects and Scripts in your Scene](Accessing-GameObjects-and-Scripts-in-your-Scene.md)
-* [Output](Output.md)
+* [About Coroutines and IEnumerators](Coroutines-and-IEnumerators)
+* [Accessing GameObjects and Scripts in your Scene](Accessing-GameObjects-and-Scripts-in-your-Scene)
+* [Output](Output)
 
 #### Runner Module
-* [Setting up your Experiment's Behavior](Setting-up-your-Experiment's-Behavior.md)
-* [Trial Class](Trial-Class.md)
-* [Block Class](Block-Class.md)
-* [Experiment Class](Experiment-Class.md)
+* [Setting up your Experiment's Behavior](Setting-up-your-Experiment's-Behavior)
+* [Trial Class](Trial-Class)
+* [Block Class](Block-Class)
+* [Experiment Class](Experiment-Class)
 
 ### Help
-* [Troubleshooting](Troubleshooting.md)
+* [Troubleshooting](Troubleshooting)
  
 ### Advanced
-* [Advanced Options](Advanced-options.md)
-* [Logging](Logging.md)
-* [Building as .exe](Building-projects.md)
-* [Customizing Further](Customizing-further.md)
-* [Extras](Extras.md)
+* [Advanced Options](Advanced-options)
+* [Logging](Logging)
+* [Building as .exe](Building-projects)
+* [Customizing Further](Customizing-further)
+* [Extras](Extras)
