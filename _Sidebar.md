@@ -1,4 +1,3 @@
-### Overview
 * [Home](Home)
 * [Requirements](Requirements)
 * [Toolkit Overview](Toolkit-Overview)
