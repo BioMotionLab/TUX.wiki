@@ -3,34 +3,34 @@ The code defined in your custom `Trial` class is general for all trials, but the
 
 ## Automatically generating Trial Scripts
 
-To define the behavior that occurs during a trial, you need to create a script that inherits from the `Trial` type". The toolkit can automatically generate a `Trial` script for you using a template from the "Script Helper Tool" located in the main "BML" menu.
+To define the behavior that occurs during a trial, you need to create a script that inherits from the `Trial` type". The toolkit can automatically generate a `Trial` script for you using a template from the "Script Helper Tool" located in the main "BML_TUX" menu.
 
 ## Manually creating a Trial Script
 You can also create this script manually:
 
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts
+using BML_TUX.Scripts.ExperimentParts
 
 public class MyTrial : Trial {   
 }  
 ```
 
-However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method and an overriden MainCoroutine method). 
+However, this will give you an error. In most editors you can automatically solve this by right-clicking on `MyTrial` and selecting “implement missing members”. The Editor will fill in the missing code automatically (a constructor method and an overriden `RunMainCoroutine()` method). 
 
 The added constructor forwards its job up to the main `Trial` class (`base`), so you don’t have to worry about it. Constructors are the way Object Oriented Programming languages create objects. 
 
 
-# The MainCoroutine method
+# The `RunMainCoroutine()` method
 
-The `MainCoroutine()` method is where you define the majority of your custom code to run during a trial. 
+The `RunMainCoroutine()` method is where you define the majority of your custom code to run during a trial. 
 
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
+using BML_TUX.Scripts.ExperimentParts;
 
 public class MyTrial : Trial {
     public MyTrial(ExperimentRunner runner, DataRow data) : base(runner, data) {}
 
-    protected override IEnumerator MainCoroutine() {
+    protected override IEnumerator RunMainCoroutine() {
         throw new System.NotImplementedException();
         //delete above and replace with own functionality
     }
@@ -54,7 +54,7 @@ As a rule of thumb, it’s a good idea to follow the following structure:
 * Wait for user to do something before trial starts.
 * Remember to yield return. (see coroutine section in this guide)
 
-#### In MainCoroutine():
+#### In RunMainCoroutine():
 * Present stimuli.
 * Collect responses.
 * Take measurements.

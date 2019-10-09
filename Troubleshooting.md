@@ -7,7 +7,7 @@
     * Make sure there are not syntax errors in any code in your project. One error will prevent unity from dragging `MonoBehaviour`s to objects.
 
 * My Experiment runs, but doesn't seem to call my custom `Block` or `Trial` scripts
-    * Make sure that your custom ExperimentRunner references the appropriate script files in its inspector
+    * Make sure that your ExperimentRunner script is attached to a gameObject in the scene, and references the appropriate script files in its inspector
 
 * I'm getting compile errors
     * Make sure your project settings are set up for API Compatibility Level is set to .Net 4.x. (Edit > Project Settings > Player > Other Settings)

@@ -107,7 +107,7 @@ Now that we’ve set up the objects and materials for our stimuli, we need to be
 3. It should look like this:
 
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
+using BML_TUX.Scripts.ExperimentParts;
 
 public class TutorialExperimentRunner : ExperimentRunner
 {
@@ -305,7 +305,7 @@ Run the experiment, and look at the Runner Window to double check that the varia
 
 
 When using debug mode, the output is saved in a debug file located in your assets folder:
-1. Assets > BML_Debug > debug.csv.
+1. Assets/BML_TUX/Data/Debug/debug.csv.
 2. Open it up and take a look to make sure the output is right.
 
 When debug mode is not used you can enter in values for the participant variables and save the file to disk for data analysis. Try it out!
@@ -330,7 +330,7 @@ _Note: A `Block`’s `Data` object only has access to block variables, not other
 2. We have to first get access to our TutorialExperimentRunner as before.
  
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
+using BML_TUX.Scripts.ExperimentParts;
 using UnityEngine;
 
 public class TutorialBlock : Block

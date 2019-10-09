@@ -5,7 +5,7 @@
 The `ExperimentRunner` `MonoBehaviour` Script is the main connection point between the experimental system and your unity scene. This script interfaces with the Experiment Runner GUI to control and set up your experiment.
 `ExperimentRunner` is an abstract class, meaning you need to create your own unique version of it for each experiment. The ExperimentRunner script is attached to an empty gameObject in the unity scene. 
 
-There is a helper tool that can create a basic ExperimentRunner script for you and automatically create and attach it to a gameObject in the currently running scene. To access the helper tool, open the BML menu and select "Script Helper Tool" and follow the instructions. You can also create an `ExperimentRunner` script yourself in a new C# script, and have it inherit from `ExperimentRunner` rather than `MonoBehaviour`. You will need to import the proper namespaces and implement the basic constructor yourself, and attach it to a `GameObject` in the Unity Scene. The `ExperimentRunner` gameObject also needs a reference to a variable configuration file (see above). Drag one into the appropriate field in the inspector.
+There is a helper tool that can create a basic ExperimentRunner script for you and automatically create and attach it to a gameObject in the currently running scene. To access the helper tool, open the BML_TUX menu and select "Script Helper Tool" and follow the instructions. You can also create an `ExperimentRunner` script yourself in a new C# script, and have it inherit from `ExperimentRunner` rather than `MonoBehaviour`. You will need to import the proper namespaces and implement the basic constructor yourself, and attach it to a `GameObject` in the Unity Scene. The `ExperimentRunner` gameObject also needs a reference to a variable configuration file (see above). Drag one into the appropriate field in the inspector.
 
 
 Now, within the `ExperimentRunner` script, you can declare public fields for any references to other unity objects in your scene that may be required. 
@@ -25,7 +25,7 @@ The `ExperimentPart` type has three subtypes:
 
 Lacking references to customized scripts, the toolkit will load simple pre-defined scripts with the behavior needed to run a simple experiment. You can create your own subclasses of these scripts to customize behaviour.
 
-When you customize behavior for your `Experiment`, `Block`, and `Trial` scripts, you need to tell the `ExperimentRunner` to point to those scripts rather than the default. If you used to BML Script Helper tool, this should be handled for you automatically. 
+When you customize behavior for your `Experiment`, `Block`, and `Trial` scripts, you need to tell the `ExperimentRunner` to point to those scripts rather than the default. If you used to Script Helper tool, this should be handled for you automatically. 
 
 If you created the custom scripts manually, you need set up references for the `ExperimentRunner` gameObject to the  custom scripts. From the `ExperimentRunner` gameObject's inspector, drag the appropriate script files into the appropriate fields in the "Script References" section.
 
@@ -39,16 +39,16 @@ In call order:
 
 2. `PreCoroutine()` – Called after `PreMethod()`, useful for setup that spans more than one frame. For example, displaying instructions to the participant for several seconds, or waiting until a key is pressed.
 
-3. `MainCoroutine()` – The “business” execution code of the `ExperimentPart`. For trials this is where the main part of the `Trial` should be coded (participant responses, any variable setup). This method can only be overwritten within `Trial`s. This is because in `Block`s and `Experiment`s, the execution is simply to pass control to other `ExperimentPart`s (i.e. an `Experiment` runs its blocks, a `Block` runs its trials). 
+3. `RunMainCoroutine()` – The “business” execution code of the `ExperimentPart`. For trials this is where the main part of the `Trial` should be coded (participant responses, any variable setup). This method can only be overwritten within `Trial`s. This is because in `Block`s and `Experiment`s, the execution is simply to pass control to other `ExperimentPart`s (i.e. an `Experiment` runs its blocks, a `Block` runs its trials). 
 
-4. `PostCoroutine()` – Called after `MainCoroutine()`, useful for cleanup that spans more than one frame.
+4. `PostCoroutine()` – Called after `RunMainCoroutine()`, useful for cleanup that spans more than one frame.
 
 5. `PostMethod()` – Called after `PostCoroutine()`, useful for cleanup that takes places within a single frame. Useful for writing output data.
 
 
 For example:
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
+using BML_TUX.Scripts.ExperimentParts;
 
 public class MyTrial : Trial {  
     protected override IEnumerator PreCoroutine() {  
@@ -56,7 +56,7 @@ public class MyTrial : Trial {
         yield return null;  
     }  
 
-    protected override IEnumerator MainCoroutine() {  
+    protected override IEnumerator RunMainCoroutine() {  
         //Main Trial Code that can last for more than one frame 
         yield return null;  
     }  

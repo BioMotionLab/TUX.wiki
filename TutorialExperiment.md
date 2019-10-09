@@ -2,7 +2,7 @@
 
 # Overview
 
-This tutorial will guide you through the basic steps to make a simple experiment. For this tutorial our experiment will present the participant with a simple stimulus, and then have the participant match the size of another object to the stimulus. We will vary the stimulus’ size, and distance, and the color of the stimulus. We will also collect participants' age and assign them an ID. We want to record how close the participant matched the size, and the time it took them.
+This tutorial will guide you through the basic steps to make a simple experiment using BML_TUX. For this tutorial our experiment will present the participant with a simple stimulus, and then have the participant match the size of another object to the stimulus. We will vary the stimulus’ size, and distance, and the color of the stimulus. We will also collect participants' age and assign them an ID. We want to record how close the participant matched the size, and the time it took them.
 
 The finished project from this tutorial can be found in the toolkit's Samples folder for reference.
 
@@ -19,7 +19,7 @@ _Note: This tutorial, for simplicity, does not teach best coding practices. It i
 # Requirements
 * **Important:** Unity 2019.1 or later required.
 * See [Requirements section](Requirements) in main documentation for a more exhaustive list and tips on setting up unity.
-* This tutorial was written for BML Experiment Toolkit version 0.11.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
+* This tutorial was written for BML_TUX version 0.11.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
 * **Highly recommended:** Using [JetBrains Rider IDE](https://www.jetbrains.com/rider/?fromMenu), which is free for academic use (rather than Visual Studio)
 
 # Solving Problems You May Encounter
@@ -34,14 +34,14 @@ Set up a new experiment for the project:
     1. Go to Edit > Project Settings > Player:
     2. Change the Api Compatibility Level to .Net 4.0
     3. Change the Scripting Runtime Version to .Net 4.x Equivalent
-5. Download the latest release of BML_ExperimentToolkit from [the Releases Page](https://github.com/BioMotionLab/ExperimentalFramework/releases)
+5. Download the latest release of BML_TUX from [the Releases Page](https://github.com/BioMotionLab/ExperimentalFramework/releases)
 6. Import the downloaded .unitypackage into your project:
     1. In Unity, go to Assets > Import Package > Custom Package and browse to the .unitypackage
     2. Click Import all.
 
 # Set up the Unity Scene
 2. Create a new Unity Scene and name it TutorialExperiment
-3. Open the "Script Helper Tool" from the "BML" menu.
+3. Open the "Script Helper Tool" from the "BML_TUX" menu.
 4. Name your Experiment "Tutorial"
 4. Click "Automatically set everything up for me". The toolkit will create a bunch of files in your Assets folder and an empty GameObject in your unity scene with an ExperimentRunner script attached to it. This object is the main window of communication between the toolkit and your unity scene.
 
@@ -53,7 +53,7 @@ Set up a new experiment for the project:
 Your file should look like this (there might also be some comments in it):
 
 ```csharp
-using BML_ExperimentToolkit.Scripts.ExperimentParts;
+using BML_TUX.Scripts.ExperimentParts;
 
 public class TutorialExperimentRunner : ExperimentRunner
 {
@@ -147,7 +147,7 @@ Finally, we want to randomize the trial order completely.
 # Test out our experiment design using basic components
 
 The Script Helper tool defined enough of the experiment to let you get up and started quickly. Lets test out if everything is working as expected before moving forward.
-1. Open the BML runner window by clicking on the BML menu, and select Runner Window. 
+1. Open the Experiment Runner Window from the "BML_TUX" menu. 
 2. Press play in the editor. You’ll see the window show some controls. 
 3. Debug mode is useful to check functionality during development without having to type in complicated options. Click Start In Debug Mode.
 4. Because it’s debug mode, our participant variables will not work properly yet. We’ll be able to set values for them later when we leave debug mode.
