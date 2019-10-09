@@ -4,7 +4,7 @@
 * [Toolkit Overview](Toolkit-Overview.md)
 
 ### Using the Framework
-* [Getting Started / Tutorials](Getting-Started.md)
+* [Getting Started / Tutorials](Getting-Started)
 * [Creating an Experiment](Creating-and-Configuring-your-experiment.md)
 * 
 
