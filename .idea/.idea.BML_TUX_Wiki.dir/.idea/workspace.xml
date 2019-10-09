@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="f3a21230-114c-4c46-a236-7a77da075b1c" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/Overview.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Home.md" beforeDir="false" afterPath="$PROJECT_DIR$/Home.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Logging.md" beforeDir="false" afterPath="$PROJECT_DIR$/Logging.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Requirements.md" beforeDir="false" afterPath="$PROJECT_DIR$/Requirements.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Setting-up-your-Experiment's-Behavior.md" beforeDir="false" afterPath="$PROJECT_DIR$/Setting-up-your-Experiment's-Behavior.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Toolkit-Overview.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Trial-Class.md" beforeDir="false" afterPath="$PROJECT_DIR$/Trial-Class.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Troubleshooting.md" beforeDir="false" afterPath="$PROJECT_DIR$/Troubleshooting.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TutorialExperiment.md" beforeDir="false" afterPath="$PROJECT_DIR$/TutorialExperiment.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TutorialExperiment_Part2.md" beforeDir="false" afterPath="$PROJECT_DIR$/TutorialExperiment_Part2.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_Sidebar.md" beforeDir="false" afterPath="$PROJECT_DIR$/_Sidebar.md" afterDir="false" />
+    </list>
+    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="IdeDocumentHistory">
+    <option name="CHANGED_PATHS">
+      <list>
+        <option value="$PROJECT_DIR$/Home.md" />
+        <option value="$PROJECT_DIR$/Logging.md" />
+        <option value="$PROJECT_DIR$/_Sidebar.md" />
+        <option value="$PROJECT_DIR$/Overview.md" />
+        <option value="$PROJECT_DIR$/TutorialExperiment.md" />
+        <option value="$PROJECT_DIR$/TutorialExperiment_Part2.md" />
+        <option value="$PROJECT_DIR$/Troubleshooting.md" />
+        <option value="$PROJECT_DIR$/Trial-Class.md" />
+        <option value="$PROJECT_DIR$/Setting-up-your-Experiment's-Behavior.md" />
+        <option value="$PROJECT_DIR$/Requirements.md" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectId" id="1RywYAdB1NLX10J2AMmwHDXBsta" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
+    <property name="Rider.DefaultBreakpoints.AreToggled" value="true" />
+    <property name="Rider.ProjectViewActivator.IsNotFirstRun" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+  </component>
+  <component name="RunDashboard">
+    <option name="ruleStates">
+      <list>
+        <RuleState>
+          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
+        </RuleState>
+        <RuleState>
+          <option name="name" value="StatusDashboardGroupingRule" />
+        </RuleState>
+      </list>
+    </option>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f3a21230-114c-4c46-a236-7a77da075b1c" name="Default Changelist" comment="" />
+      <created>1570652688563</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1570652688563</updated>
+      <workItem from="1570652691118" duration="2259000" />
+    </task>
+    <servers />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="null" />
+  <component name="UnityUnitTestConfiguration" currentTestLauncher="NUnit" />
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" suspend="NONE" type="DotNet Exception Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
