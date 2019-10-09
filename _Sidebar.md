@@ -7,12 +7,12 @@
 * [Getting Started / Tutorials](Getting-Started)
 * [Creating an Experiment](Creating-and-Configuring-your-experiment)
 
-#### Design Module
+##### Design Module
 * [About Coroutines and IEnumerators](Coroutines-and-IEnumerators)
 * [Accessing GameObjects and Scripts in your Scene](Accessing-GameObjects-and-Scripts-in-your-Scene)
 * [Output](Output)
 
-#### Runner Module
+##### Runner Module
 * [Setting up your Experiment's Behavior](Setting-up-your-Experiment's-Behavior)
 * [Trial Class](Trial-Class)
 * [Block Class](Block-Class)
