@@ -7,6 +7,6 @@ The toolkit includes tools to aid in both the design and the execution of experi
 
 Links:
 
-[Getting started](Getting-Started.md)
+[Getting started](Getting-Started)
 
 [Latest Release](https://github.com/BioMotionLab/ExperimentalFramework/releases)
