@@ -20,7 +20,7 @@ _Note: This tutorial, for simplicity, does not teach best coding practices. It i
 # Requirements
 * **Important:** Unity 2019.2 or later required.
 * See [Requirements section](Requirements) in main documentation for a more exhaustive list and tips on setting up Unity.
-* This tutorial was written for bmlTUX version 0.11.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
+* This tutorial was written for bmlTUX version 0.12.0-beta. Since it is still under heavy development some names/process may be slightly different in newer versions.
 * **Highly recommended:** Using [JetBrains Rider IDE](https://www.jetbrains.com/rider/?fromMenu), which is free for academic use (rather than Visual Studio)
 
 # Solving Problems You May Encounter

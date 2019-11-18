@@ -16,7 +16,7 @@ If you used the helper tool to automatically create all files, the Design File s
 
 Select the Design file to open its inspector window. It should look something like (Figure 2).
 
-![VariableConfigurationFile Screenshot](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/WikiImages/variableConfig.png)
+![VariableConfigurationFile Screenshot](Images/DesignFile.png)
 
 Figure 2: A screenshot of the variable creation inspector.
 

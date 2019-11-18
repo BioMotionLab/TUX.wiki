@@ -7,7 +7,6 @@
 * [Creating an Experiment](Creating-and-Configuring-your-experiment)
 
 ##### Design Module
-* [About Coroutines and IEnumerators](Coroutines-and-IEnumerators)
 * [Accessing GameObjects and Scripts in your Scene](Accessing-GameObjects-and-Scripts-in-your-Scene)
 * [Output](Output)
 
@@ -16,6 +15,7 @@
 * [Trial Class](Trial-Class)
 * [Block Class](Block-Class)
 * [Experiment Class](Experiment-Class)
+* [About Coroutines and IEnumerators](Coroutines-and-IEnumerators)
 
 #### Help
 * [Troubleshooting](Troubleshooting)
