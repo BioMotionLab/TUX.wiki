@@ -128,7 +128,7 @@ Next, we have to populate these fields in the inspector.
 3. Drag the appropriate gameObjects into the fields
 4. It should look like this:
 
-![Inspector for experiment object](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image019.png)
+![Inspector for experiment object](Images/ExperimentObject.png)
 
 
 Now we need to reference these objects within our trial script. We could put this code inside our main coroutine method,  but this makes more sense in a setup method since it does not happen during the trial, but rather before each trial.
@@ -203,7 +203,7 @@ protected override void PreMethod() {
 }
 ```
 
-Save and run the experiment. You should the cylinder change colors and sizes as it goes through the trials.
+Save and run the experiment. You should notice the cylinder change colors and sizes as it goes through the trials.
 
 
 # Participant input
@@ -299,13 +299,11 @@ protected override void PostMethod() {
 
 As long as we update the variable in the Data object, the toolkit will automatically update the trial table, and add a row to our output file after each trial is complete with all values updated.
 
-Run the experiment, and look at the Runner Window to double check that the variable is being updated after each trial;
+Run the experiment, and look at the Experiment Runner window to double check that the variable is being updated after each trial. Remember, to view the Runner interface at the same time as your scene, you need to open a 2nd tab of the game window and set it to "Display 2".
 
-![outputted data](https://github.com/BioMotionLab/ExperimentalFramework/blob/master/Documentation/Tutorials/Images/image032.png)
+![outputted data](Images/Running%20experiment.png)
 
-
-When using debug mode, the output is saved in a debug file located in your assets folder:
-1. Assets/BML_TUX/Data/Debug/debug.csv.
+When using debug mode, the output is saved in a debug file located in your computer's Documents folder inside the bmlTUX sub folder:
 2. Open it up and take a look to make sure the output is right.
 
 When debug mode is not used you can enter in values for the participant variables and save the file to disk for data analysis. Try it out!
@@ -314,7 +312,7 @@ We now have a functional experiment. But we haven't yet handled our Distance ind
 
 # Defining Blocks
 
-Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way defined our `TutorialTrialScript`. We can modify our `TutorialBlockScript` that inherits from the base `Block` class. We can use a similar procedure to overwrite methods to add functionality.
+Recall that we set up the distance variable as a block variable. We can define block-specific behavior similar to the way we defined our `TutorialTrialScript`. We can modify our `TutorialBlockScript` that inherits from the base `Block` class. We can use a similar procedure to overwrite methods to add functionality.
 
 1. Open `TutorialBlockScript.cs`.
 2. As before, override the `PreMethod()` to add code that runs at the start of each block of trials.
