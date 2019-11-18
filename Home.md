@@ -9,4 +9,4 @@ Links:
 
 [Getting started](Getting-Started)
 
-[Latest Release](https://github.com/BioMotionLab/ExperimentalFramework/releases)
+[Latest Release](https://github.com/BioMotionLab/bmlTUX/releases)
