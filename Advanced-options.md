@@ -19,5 +19,6 @@ You can replace the default settings with your own files. For example, you can c
 * ColumnNames: The names of the automatically created columns in the output file.
 * ControlSettings: Keyboard controls for skipping and navigating between trials [advanced use].
 * GuiSettings: Can be used to swap out the in-game experiment GUI to a custom GUI.
+* FileLocationSettings: Defines the location of internal data files saved to disk. 
 
 _Note that updating the toolkit package may revert settings to default, so you may need to re-drag your custom settings into the correct fields_
