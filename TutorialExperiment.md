@@ -17,6 +17,12 @@ _Note: This tutorial, for simplicity, does not teach best coding practices. It i
 * 2019-10-08: Updated to v0.11.0b to explain Script helper tool.
 * 2019-09-25: Updated to v0.10.0b.
 
+# Download
+
+Download the latest release of bmlTUX from [the Releases Page](https://github.com/BioMotionLab/bmlTux/releases)
+
+**You do not need the source code, only the unity package.**
+
 # Requirements
 * **Important:** Unity 2019.2 or later required.
 * See [Requirements section](Requirements) in main documentation for a more exhaustive list and tips on setting up Unity.
@@ -35,7 +41,8 @@ Set up a new experiment for the project:
     1. Go to Edit > Project Settings > Player:
     2. Change the Api Compatibility Level to .Net 4.0
     3. Change the Scripting Runtime Version to .Net 4.x Equivalent
-5. Download the latest release of bmlTUX from [the Releases Page](https://github.com/BioMotionLab/bmlTux/releases)
+5. If you haven't done so, download the latest release of bmlTUX from [the Releases Page](https://github.com/BioMotionLab/bmlTux/releases)
+    1. You do not need the source code, only the unity package.
 6. Import the downloaded .unitypackage into your project:
     1. In Unity, go to Assets > Import Package > Custom Package and browse to the .unitypackage
     2. Click Import all.
