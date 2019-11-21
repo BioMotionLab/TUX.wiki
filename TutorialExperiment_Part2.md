@@ -17,10 +17,15 @@ You'll see the following code (I've deleted most the comments here for clarity):
 
 
 ```csharp
-public class ___TrialClassName___ : Trial {
+using System.Collections;
+using System.Data;
+using UnityEngine;
+using bmlTUX.Scripts.ExperimentParts;
+
+public class TutorialTrialScript : Trial {
     
     // Constructor
-    public ___TrialClassName___(ExperimentRunner runner, DataRow data) : base(runner, data) {
+    public TutorialTrialScript(ExperimentRunner runner, DataRow data) : base(runner, data) {
         
     }
 
@@ -107,7 +112,10 @@ Now that we’ve set up the objects and materials for our stimuli, we need to be
 3. It should look like this:
 
 ```csharp
-using BML_TUX.Scripts.ExperimentParts;
+using System.Collections;
+using System.Data;
+using UnityEngine;
+using bmlTUX.Scripts.ExperimentParts;
 
 public class TutorialExperimentRunner : ExperimentRunner
 {
@@ -143,6 +151,11 @@ Now our trial script needs a reference to our custom `TutorialExperimentRunner` 
 6. Add this cast into the body of the `PreMethod()`. See the code below (some previous code not shown). 
  
 ```csharp
+using System.Collections;
+using System.Data;
+using UnityEngine;
+using bmlTUX.Scripts.ExperimentParts;
+
 public class TutorialTrialScript : Trial
 {
     public TutorialTrialScript(ExperimentRunner runner, DataRow data) : base(runner, data) {
@@ -328,8 +341,10 @@ _Note: A `Block`’s `Data` object only has access to block variables, not other
 2. We have to first get access to our TutorialExperimentRunner as before.
  
 ```csharp
-using BML_TUX.Scripts.ExperimentParts;
+using System.Collections;
+using System.Data;
 using UnityEngine;
+using bmlTUX.Scripts.ExperimentParts;
 
 public class TutorialBlock : Block
 {
