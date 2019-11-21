@@ -40,7 +40,6 @@ Set up a new experiment for the project:
 1. Create a new Unity Project and adjust the following settings:
     1. Go to Edit > Project Settings > Player:
     2. Change the Api Compatibility Level to .Net 4.0
-    3. Change the Scripting Runtime Version to .Net 4.x Equivalent
 5. If you haven't done so, download the latest release of bmlTUX from [the Releases Page](https://github.com/BioMotionLab/bmlTux/releases)
     1. You do not need the source code, only the unity package.
 6. Import the downloaded .unitypackage into your project:
