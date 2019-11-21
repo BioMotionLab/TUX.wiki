@@ -131,7 +131,7 @@ public class TutorialExperimentRunner : ExperimentRunner
 
 Next, we have to populate these fields in the inspector.
 
-1. In the scene, click on the experiment object,
+1. In the scene, click on the GameObject in your scene hierarchy with your runner script on it. It should be called something like TutorialExperimentRunner,
 2. In the inspector you should see fields now. 
 3. Drag the appropriate gameObjects into the fields
 4. It should look like this:
