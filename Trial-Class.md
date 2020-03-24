@@ -96,6 +96,28 @@ With this script, each trial will move `someGameObject` to the correct position 
 
 _Note: See the section on Accessing Unity Components and `MonoBehaviour`s from inside your custom `Experiment`/`Block`/`Trial` scripts for more information about customizing your trials._
 
+#### Advanced
+
+In many instances it makes sense to use an enum to represent variables. In this scenario, create a String Variable in your design file and set its values. Similarly, create a C# script with an Enum with the exact same options. Make sure to check your spelling.
+
+bmlTUX has a built-in function to convert these. 
+
+For example, a Variable "HandSide" might have values "Left" and "Right". Create an enum:
+```csharp
+public enum HandSide {
+    Left
+    Right
+}
+```
+
+To convert string variable value to enum value:
+
+```csharp
+// Belongs where you normally read your variables.
+HandSide side = EnumFromStringUtility.ExtractEnumFromData<HandSide>(Data, "HandSide")
+```
+
+
 
 # Writing output measurements to dependent variables in a `Trial`
 
